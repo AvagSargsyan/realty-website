@@ -17,7 +17,9 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  // CI: failures as GitHub annotations (readable on the commit), progress in the log, and the HTML report
+  // kept as an artifact (see .github/workflows/ci.yml)
+  reporter: process.env.CI ? [['github'], ['line'], ['html', { open: 'never' }]] : 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
