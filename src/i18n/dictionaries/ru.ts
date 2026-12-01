@@ -240,6 +240,7 @@ const ru: Dict = {
     title: "Оставить заявку",
     about: (title: string) => `Объект: ${title}`,
     defaultMessage: "Хочу договориться о просмотре.",
+    priceNote: "Обратите внимание: цена может измениться. Наш агент уточнит её с вами.",
   },
   favorites: {
     title: "Избранное",

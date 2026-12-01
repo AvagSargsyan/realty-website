@@ -19,7 +19,10 @@ export function RequestDialog({ title, code, trigger }: { title: string; code: n
           <div className="mb-6 flex items-start justify-between gap-4">
             <div>
               <Dialog.Title className="font-heading text-2xl font-extrabold text-ink">{t.request.title}</Dialog.Title>
-              <Dialog.Description className="mt-1 text-sm text-muted-ink">{t.request.about(title)}</Dialog.Description>
+              <Dialog.Description className="mt-1 text-sm text-muted-ink">
+                {t.request.about(title)} · {t.property.id(code)}
+                <span className="mt-1 block text-xs">{t.request.priceNote}</span>
+              </Dialog.Description>
             </div>
             <Dialog.Close className="icon-btn -mt-1 -mr-2 shrink-0" aria-label={t.form.close}>
               <X className="size-5" aria-hidden="true" />

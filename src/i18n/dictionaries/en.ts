@@ -231,6 +231,7 @@ const en = {
     title: "Send a request",
     about: (title: string) => `About: ${title}`,
     defaultMessage: "I’d like to arrange a viewing.",
+    priceNote: "Please note: the price may change. Our agent will confirm it with you.",
   },
   favorites: {
     title: "Saved properties",
