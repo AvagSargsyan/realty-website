@@ -16,10 +16,12 @@ test.afterAll(async () => {
 })
 
 test('header search turns text into filters and leads to a property', async ({ page }) => {
-  await page.goto(BASE)
+  // networkidle: typed before React has hydrated, the text was reset and Enter searched for nothing (flaky in CI)
+  await page.goto(BASE, { waitUntil: 'networkidle' })
   // The desktop header's search box (the phone menu has its own)
   const search = page.locator('#header-search')
   await search.fill('2 rooms in Kentron')
+  await expect(search).toHaveValue('2 rooms in Kentron')
   await search.press('Enter')
   await expect(page).toHaveURL(/\/en\/listings\?.*district=kentron/)
   await expect(page).toHaveURL(/rooms=2/)
