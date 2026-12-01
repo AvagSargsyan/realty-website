@@ -8,6 +8,7 @@ import * as migration_20261201_081416_rebrand_settings from './20261201_081416_r
 import * as migration_20261201_082539_parity_fields from './20261201_082539_parity_fields';
 import * as migration_20261201_083223_lead_brief from './20261201_083223_lead_brief';
 import * as migration_20261201_150000_new_motto from './20261201_150000_new_motto';
+import * as migration_20261201_163000_clear_old_motto from './20261201_163000_clear_old_motto';
 
 export const migrations = [
   {
@@ -59,5 +60,10 @@ export const migrations = [
     up: migration_20261201_150000_new_motto.up,
     down: migration_20261201_150000_new_motto.down,
     name: '20261201_150000_new_motto',
+  },
+  {
+    up: migration_20261201_163000_clear_old_motto.up,
+    down: migration_20261201_163000_clear_old_motto.down,
+    name: '20261201_163000_clear_old_motto',
   },
 ];
