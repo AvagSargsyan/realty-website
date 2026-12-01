@@ -19,5 +19,5 @@ export default async function Contact({ params }: PageProps<'/[locale]/contact'>
   const { locale } = await params
   if (!isLocale(locale)) notFound()
   const [settings, intro] = await Promise.all([getSiteSettings(locale), getIntro(locale, 'contact')])
-  return <ContactPage t={DICTS[locale]} settings={settings} intro={intro} />
+  return <ContactPage t={DICTS[locale]} settings={settings} intro={intro} locale={locale} />
 }

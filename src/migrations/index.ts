@@ -7,6 +7,7 @@ import * as migration_20261113_184337_reviews from './20261113_184337_reviews';
 import * as migration_20261201_081416_rebrand_settings from './20261201_081416_rebrand_settings';
 import * as migration_20261201_082539_parity_fields from './20261201_082539_parity_fields';
 import * as migration_20261201_083223_lead_brief from './20261201_083223_lead_brief';
+import * as migration_20261201_150000_new_motto from './20261201_150000_new_motto';
 
 export const migrations = [
   {
@@ -52,6 +53,11 @@ export const migrations = [
   {
     up: migration_20261201_083223_lead_brief.up,
     down: migration_20261201_083223_lead_brief.down,
-    name: '20261201_083223_lead_brief'
+    name: '20261201_083223_lead_brief',
+  },
+  {
+    up: migration_20261201_150000_new_motto.up,
+    down: migration_20261201_150000_new_motto.down,
+    name: '20261201_150000_new_motto',
   },
 ];

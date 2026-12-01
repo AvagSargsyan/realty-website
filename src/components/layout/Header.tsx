@@ -157,10 +157,14 @@ export function Header({ search = "" }: { search?: string }) {
           scrolled && "shadow-[0_8px_30px_-16px_rgba(22,21,43,0.25)]",
         )}
       >
-        <div className={cn("container-page flex items-center gap-4 transition-[height] duration-300 ease-out lg:gap-10", scrolled ? "h-16" : "h-20")}>
-          <Logo tone={overlay ? "light" : undefined} />
+        <div className={cn("container-page flex items-center gap-4 transition-[height] duration-300 ease-out lg:gap-6 xl:gap-10", scrolled ? "h-16" : "h-20")}>
+          {/* Air above and below the logo: 16px at the top of the page, 12px in the slimmer header after scrolling */}
+          <Logo
+            tone={overlay ? "light" : undefined}
+            className={cn("[&_img]:transition-[height] [&_img]:duration-300 [&_img]:ease-out", scrolled ? "[&_img]:h-10" : "[&_img]:h-12")}
+          />
 
-          <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-5 lg:flex xl:gap-7">
             {navItems.map((item) => {
               const current = isCurrent(item.to)
               return (
@@ -182,15 +186,18 @@ export function Header({ search = "" }: { search?: string }) {
             {/* Divider: site preferences on the left, the visitor's own items and actions on the right */}
             <span aria-hidden="true" className={cn("mx-1.5 hidden h-6 w-px lg:block", overlay ? "bg-white/25" : "bg-line")} />
             <FavoritesLink />
+            {/* An icon button (the number in its label and tooltip), so the search box keeps enough room
+                for its hint text; the number is written out in the contact button, footer and contact page */}
             <a
               href={settings.phoneHref}
+              title={settings.phone}
               className={cn(
-                "btn ml-1 hidden h-10 px-4 xl:inline-flex",
+                "btn ml-1 hidden size-10 shrink-0 px-0 xl:inline-flex",
                 overlay ? "bg-white text-night hover:bg-white/90" : "bg-iris text-white hover:bg-iris-soft",
               )}
             >
               <Phone className="size-4" aria-hidden="true" />
-              {settings.phone}
+              <span className="sr-only">{`${t.header.call}: ${settings.phone}`}</span>
             </a>
             {/* Staff sign-in to the admin, last in the row where sites usually put "Sign in".
                 Plain <a>: the admin is a separate app (its own root layout), so this is a full page load
@@ -222,7 +229,7 @@ export function Header({ search = "" }: { search?: string }) {
               >
                 <SheetTitle className="sr-only">{t.nav.menu}</SheetTitle>
                 <div className="border-b border-line px-5 py-3.5">
-                  <Logo className="[&_svg]:h-10" />
+                  <Logo className="[&_img]:h-10" />
                 </div>
                 {/* min-h-0 lets this column scroll inside the full-height sheet on short screens */}
                 <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto overscroll-contain px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">

@@ -7,4 +7,10 @@ export const config = {
   brand: 'PRO Realty',
   /** As written in the logo */
   brandFull: 'PRO Real Estate Agency',
+  /**
+   * The office as Google Maps finds it (contact page map): the agency's Google business listing
+   * (14 General Babayan St), so the map shows its name and reviews. The street address alone was
+   * not found and fell back to the city centre.
+   */
+  officeMapQuery: 'Pro Realty Real Estate Agency Yerevan',
 }

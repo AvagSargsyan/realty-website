@@ -142,8 +142,9 @@ export function FilterPanel({ filters: f, onChange, counts, districts, className
   return (
     <div className={className}>
       <Group title={t.listings.groups.deal}>
-        {/* 2 × 2: four options of equal width; long labels (Armenian "Վարձակալություն") still fit */}
-        <div role="group" aria-label={t.listings.groups.deal} className="grid grid-cols-2 gap-1 rounded-md bg-surface p-1">
+        {/* Two per row, each at least as wide as its label: a long label (Armenian "Վարձակալություն")
+            takes more of its row, or a row of its own, and is never cut off */}
+        <div role="group" aria-label={t.listings.groups.deal} className="flex flex-wrap gap-1 rounded-md bg-surface p-1">
           {([undefined, "sale", "rent", "daily"] as const).map((d) => (
             <button
               key={d ?? "any"}
@@ -151,7 +152,7 @@ export function FilterPanel({ filters: f, onChange, counts, districts, className
               aria-pressed={f.deal === d}
               onClick={() => onChange({ ...f, deal: d })}
               className={cn(
-                "h-9 min-w-0 truncate rounded-sm px-2 text-sm font-semibold transition-colors",
+                "h-9 grow basis-[40%] rounded-sm px-2.5 text-sm font-semibold whitespace-nowrap transition-colors",
                 f.deal === d ? "bg-iris text-white shadow-sm" : "text-ink/75 hover:text-ink",
               )}
             >

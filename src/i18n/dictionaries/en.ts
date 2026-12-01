@@ -54,7 +54,7 @@ const en = {
   },
   units: { sqm: "m²" },
   footer: {
-    tagline: "Buying, selling and renting property in Yerevan, with people you can trust.",
+    tagline: "Buying, selling and renting property in Yerevan and across Armenia, with people you can trust.",
     explore: "Explore",
     company: "Company",
     contact: "Contact",
@@ -74,7 +74,7 @@ const en = {
     typography: "Typography",
     buttons: "Buttons & badges",
     cards: "Listing cards",
-    headingSample: "Find a home you’ll love",
+    headingSample: "Real estate, the professional way",
     bodySample: "Bright 3-room apartment in a stone building on Abovyan street, with a balcony and views over the city.",
     primary: "Send request",
     secondary: "View all",
@@ -82,8 +82,8 @@ const en = {
   home: {
     hero: {
       eyebrow: "PRO Realty · Yerevan",
-      title: "Find a home you’ll love in Yerevan",
-      intro: "Apartments, houses and commercial space for sale and rent, chosen and checked by our agents.",
+      title: "Real estate, the professional way",
+      intro: "Apartments, houses, land and commercial space in Yerevan and across Armenia, for sale, for rent and by the day. Every listing is checked by our agents.",
       scroll: "Scroll down",
     },
     search: {
@@ -251,6 +251,10 @@ const en = {
     hoursValue: "Every day, 10:00–19:00",
     writeWhatsapp: "Write on WhatsApp",
     formTitle: "Send us a message",
+    mapTitle: "Visit our office",
+    mapLabel: "Map: PRO Realty office",
+    openMap: "Open in Google Maps",
+    directions: "Get directions",
   },
   submit: {
     title: "Submit a property",
@@ -314,7 +318,7 @@ const en = {
   },
   info: {
     about: { title: "About PRO Realty", body: ["PRO Realty is a real estate agency in Yerevan. We help people buy, sell and rent apartments, houses, villas and commercial space in every district of the city.", "Our managers and agents find properties that match your needs, wishes and budget, with the right balance of price and quality. The listings on this site are updated every day, and the filters make it quick to find the right one.", "Our aim is simple: to be the partner you can rely on when you buy, sell or rent property."] },
-    privacy: { title: "Privacy policy", body: ["When you send a request or a message through this website, we store your name, phone number, email (if you give one) and message so that we can reply to you.", "We don’t share your details with anyone else, and you can ask us to delete them at any time.", "To ask about your data or have it deleted, write to us at the email address on the Contact page."] },
+    privacy: { title: "Privacy policy", body: ["When you send a request or a message through this website, we store your name, phone number, email (if you give one) and message so that we can reply to you.", "We don’t share your details with anyone else, and you can ask us to delete them at any time.", "The map on the Contact page is shown by Google Maps, which follows Google’s own privacy policy.","To ask about your data or have it deleted, write to us at the email address on the Contact page."] },
     terms: { title: "Terms of use", body: ["Listings on this website are for information. Prices, availability and details can change, so please confirm them with our agent before making a decision.", "Prices in AMD, RUB and EUR are converted from US dollars for reference only."] },
   },
   notFound: { title: "Page not found", body: "The page you’re looking for doesn’t exist.", back: "Back to home" },
