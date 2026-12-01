@@ -17,7 +17,7 @@ export default function SiteError({ error, retry }: { error: unknown; retry: () 
   }, [error])
   return (
     <section className="container-page flex min-h-[55vh] flex-col items-center justify-center py-24 text-center">
-      <title>{`${t.error.title} · Avenue Real Estate`}</title>
+      <title>{`${t.error.title} · PRO Realty`}</title>
       <h1 className="text-3xl text-ink">{t.error.title}</h1>
       <p className="mt-3 max-w-md text-muted-ink">{t.error.body}</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">

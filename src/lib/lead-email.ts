@@ -46,7 +46,7 @@ export async function sendLeadEmail(lead: LeadEmail, siteOrigin: string) {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: process.env.LEAD_EMAIL_FROM || 'Avenue website <onboarding@resend.dev>',
+        from: process.env.LEAD_EMAIL_FROM || 'PRO Realty website <onboarding@resend.dev>',
         to: [to],
         subject,
         text: lines.join('\n'),

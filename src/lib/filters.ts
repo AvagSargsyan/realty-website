@@ -205,6 +205,7 @@ function priceCurrency(s: string, shown: Currency): Currency {
   if (/\$|usd|долл|դոլ/i.test(s)) return "USD"
   if (/֏|amd|драм|դրամ/i.test(s)) return "AMD"
   if (/₽|rub|руб|ռուբ/i.test(s)) return "RUB"
+  if (/€|eur|евро|եվրո/i.test(s)) return "EUR"
   return shown
 }
 

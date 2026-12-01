@@ -5,7 +5,7 @@ import type { Lang } from '@/types'
 
 /** Language for a visitor who opened a URL without one: their saved choice, then the browser's, then Armenian. */
 function pickLocale(request: NextRequest): Lang {
-  const saved = request.cookies.get('avenue.lang')?.value
+  const saved = request.cookies.get('pro.lang')?.value
   if (saved && isLocale(saved)) return saved
 
   // "ru-RU,ru;q=0.9,en;q=0.8" -> the first supported language in the visitor's order of preference

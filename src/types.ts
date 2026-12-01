@@ -1,5 +1,6 @@
 export type Lang = "hy" | "en" | "ru"
-export type Currency = "USD" | "AMD" | "RUB"
+export type Currency = "USD" | "AMD" | "RUB" | "EUR"
+export const CURRENCY_CODES: Currency[] = ["USD", "AMD", "RUB", "EUR"]
 export type Theme = "light" | "dark" | "system"
 export type Localized = Record<Lang, string>
 

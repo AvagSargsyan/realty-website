@@ -8,12 +8,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ------------------------------------------------------------------
-   Design tokens: realty-website-demo, "Petrol & Ember"
-   Deep petrol blue + cool mist neutrals + the Avenue logo orange as the signature accent.
+   Design tokens: "Petrol & Gold" (the demo's "Petrol & Ember" with PRO Realty's accent)
+   Deep petrol blue + cool mist neutrals + the PRO Realty logo gold as the signature accent.
    Sharp editorial corners.
    ------------------------------------------------------------------ */
 :root {
-  /* Brand palette: deep petrol + the Avenue logo orange */
+  /* Brand palette: deep petrol + the PRO Realty logo gold */
   --bg: #ffffff;          /* page background */
   --surface: #f3f6f7;     /* mist: panels, section backgrounds */
   --surface-2: #e6edf0;   /* deeper mist (hover, chips) */
@@ -25,9 +25,9 @@
   --iris-ink: #0c4a60;    /* petrol used as TEXT */
   --muted-ink: #566a72;   /* secondary text */
   --line: #dfe7ea;        /* dividers and borders */
-  --brand: #b85a17;       /* deep orange: saved heart, orange buttons (AA with white) */
-  --brand-strong: #a9520f;/* orange text on white */
-  --brand-bright: #ea8435;/* exact logo orange: decoration only, never text */
+  --brand: #7a6438;       /* deep bronze: saved heart, accent buttons (5.7:1 with white) */
+  --brand-strong: #6b5629;/* bronze text on white (7:1) */
+  --brand-bright: #a29167;/* the logo's gold: decoration only, never text (3.1:1 on white) */
   --positive: #2f7a55;    /* price drops */
   --night: #0b1f27;       /* always-dark surfaces: footer, dark badges */
   color-scheme: light;
@@ -48,9 +48,9 @@
   --iris-ink: #8ccde3;
   --muted-ink: #9db2ba;
   --line: #20363e;
-  --brand: #b85a17;
-  --brand-strong: #f0a35e;
-  --brand-bright: #ea8435;
+  --brand: #7a6438;
+  --brand-strong: #d9c59a; /* light gold text on the dark background (10.8:1) */
+  --brand-bright: #a29167;
   --positive: #6fc59a;
   --night: #061014;
   --destructive: #f97066;
@@ -183,7 +183,7 @@
   @apply btn bg-iris text-white hover:-translate-y-px hover:bg-iris-soft hover:shadow-[0_10px_24px_-12px_rgba(12,74,96,0.55)];
 }
 @utility btn-accent {
-  @apply btn bg-brand text-white hover:-translate-y-px hover:bg-brand-strong hover:shadow-[0_10px_24px_-10px_rgba(184,90,23,0.6)];
+  @apply btn bg-brand text-white hover:-translate-y-px hover:bg-brand-strong hover:shadow-[0_10px_24px_-10px_rgba(122,100,56,0.6)];
 }
 @utility btn-secondary {
   @apply btn border border-ink/20 bg-background text-ink hover:border-iris-ink hover:text-iris-ink;

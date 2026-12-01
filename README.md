@@ -1,6 +1,6 @@
 # realty-website
 
-A multilingual (Armenian, English, Russian) real-estate website with an admin panel, built with **Next.js** and **Payload CMS**. A personal learning project, running on free plans: Vercel Hobby, Neon Postgres and Vercel Blob.
+The new website of **PRO Realty** (prorealty.am), a real estate agency in Yerevan: a multilingual (Armenian, English, Russian) site with an admin panel, built with **Next.js** and **Payload CMS** on Vercel, Neon Postgres and Vercel Blob.
 
 ## Run it locally
 

@@ -8,8 +8,10 @@ import type { Lang } from '../types'
 
 /**
  * Contact details, social links and exchange rates shown across the site (header, footer, prices).
- * Defaults are the demo's placeholder values, so an empty database still renders the site.
+ * Defaults are PRO Realty's public details (prorealty.am, 2026-12-01), so an empty database still
+ * renders the site with the right contacts.
  */
+const digitsOnly = (v: string | null | undefined) => !v || /^\d{8,15}$/.test(v) || 'Digits only, e.g. 37441304000'
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: label('Site settings', 'Կայքի կարգավորումներ', 'Настройки сайта'),
@@ -30,7 +32,7 @@ export const SiteSettings: GlobalConfig = {
                   name: 'phone',
                   type: 'text',
                   required: true,
-                  defaultValue: '+374 93 77 22 71',
+                  defaultValue: '+374 41 30 40 00',
                   label: fromDict((d) => d.contact.phone),
                   admin: { description: label('As shown on the site', 'Ինչպես ցուցադրվում է կայքում', 'Как показывается на сайте') },
                 },
@@ -38,11 +40,18 @@ export const SiteSettings: GlobalConfig = {
                   name: 'whatsapp',
                   type: 'text',
                   required: true,
-                  defaultValue: '37493772271',
+                  defaultValue: '37441304000',
                   label: fromDict((d) => d.contact.whatsapp),
                   admin: { description: label('Digits only, with country code', 'Միայն թվեր՝ երկրի կոդով', 'Только цифры, с кодом страны') },
-                  validate: (v: string | null | undefined) =>
-                    !v || /^\d{8,15}$/.test(v) || 'Digits only, e.g. 37493772271',
+                  validate: digitsOnly,
+                },
+                {
+                  name: 'viber',
+                  type: 'text',
+                  defaultValue: '37441304000',
+                  label: 'Viber',
+                  admin: { description: label('Digits only, with country code. Empty hides the button.', 'Միայն թվեր՝ երկրի կոդով։ Դատարկ թողնելու դեպքում կոճակը չի երևա։', 'Только цифры, с кодом страны. Пусто — кнопка скрыта.') },
+                  validate: digitsOnly,
                 },
               ],
             },
@@ -50,7 +59,7 @@ export const SiteSettings: GlobalConfig = {
               name: 'email',
               type: 'email',
               required: true,
-              defaultValue: 'info@avenuerealty.am',
+              defaultValue: 'info@prorealty.am',
               label: fromDict((d) => d.contact.email),
             },
             {
@@ -62,7 +71,7 @@ export const SiteSettings: GlobalConfig = {
                   localized: true,
                   required: true,
                   defaultValue: ({ locale }) =>
-                    ({ hy: 'Երևան, Հայաստան', en: 'Yerevan, Armenia', ru: 'Ереван, Армения' })[locale ?? 'hy'],
+                    ({ hy: 'Երևան, Բաբայան փ. 14', en: '14 Babayan St, Yerevan', ru: 'Ереван, ул. Бабаяна, 14' })[locale ?? 'hy'],
                   label: fromDict((d) => d.contact.office),
                 },
                 {
@@ -84,9 +93,11 @@ export const SiteSettings: GlobalConfig = {
               type: 'group',
               label: false,
               fields: [
-                { name: 'facebook', type: 'text', defaultValue: 'https://www.facebook.com/' },
-                { name: 'instagram', type: 'text', defaultValue: 'https://www.instagram.com/avenuerealty.am/' },
-                { name: 'telegram', type: 'text', defaultValue: 'https://t.me/' },
+                { name: 'facebook', type: 'text', defaultValue: 'https://www.facebook.com/profile.php?id=61554657894866' },
+                { name: 'instagram', type: 'text', defaultValue: 'https://www.instagram.com/pro_real_estate_agency' },
+                { name: 'tiktok', type: 'text', label: 'TikTok', defaultValue: 'https://www.tiktok.com/@pro_realty_yerevan' },
+                { name: 'telegram', type: 'text', defaultValue: 'https://t.me/+37441304000' },
+                { name: 'youtube', type: 'text', label: 'YouTube' },
               ],
             },
           ],
@@ -109,6 +120,7 @@ export const SiteSettings: GlobalConfig = {
                   fields: [
                     { name: 'amd', type: 'number', required: true, min: 1, defaultValue: 387, label: '1 USD = AMD' },
                     { name: 'rub', type: 'number', required: true, min: 0.01, defaultValue: 81, label: '1 USD = RUB' },
+                    { name: 'eur', type: 'number', required: true, min: 0.01, defaultValue: 0.86, label: '1 USD = EUR' },
                   ],
                 },
                 {

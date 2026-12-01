@@ -883,17 +883,24 @@ export interface SiteSetting {
    * Digits only, with country code
    */
   whatsapp: string;
+  /**
+   * Digits only, with country code. Empty hides the button.
+   */
+  viber?: string | null;
   email: string;
   address: string;
   hours?: string | null;
   socials?: {
     facebook?: string | null;
     instagram?: string | null;
+    tiktok?: string | null;
     telegram?: string | null;
+    youtube?: string | null;
   };
   rates: {
     amd: number;
     rub: number;
+    eur: number;
     updatedOn?: string | null;
   };
   updatedAt?: string | null;
@@ -1044,6 +1051,7 @@ export interface PagesSelect<T extends boolean = true> {
 export interface SiteSettingsSelect<T extends boolean = true> {
   phone?: T;
   whatsapp?: T;
+  viber?: T;
   email?: T;
   address?: T;
   hours?: T;
@@ -1052,13 +1060,16 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         facebook?: T;
         instagram?: T;
+        tiktok?: T;
         telegram?: T;
+        youtube?: T;
       };
   rates?:
     | T
     | {
         amd?: T;
         rub?: T;
+        eur?: T;
         updatedOn?: T;
       };
   updatedAt?: T;

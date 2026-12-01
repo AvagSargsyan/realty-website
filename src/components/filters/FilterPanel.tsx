@@ -105,7 +105,7 @@ export function FilterPanel({ filters: f, onChange, counts, districts, className
   const { t, lang } = useT()
   const { currency, rates } = usePrice()
   const rate = rates[currency]
-  const symbol = { USD: "$", AMD: "֏", RUB: "₽" }[currency]
+  const symbol = { USD: "$", AMD: "֏", RUB: "₽", EUR: "€" }[currency]
 
   const toggle = <K extends ListKey>(key: K, value: Filters[K][number]) => {
     const cur = f[key] as Filters[K][number][]

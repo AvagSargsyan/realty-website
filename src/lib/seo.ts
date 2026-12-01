@@ -18,7 +18,7 @@ export const SITE_URL = (() => {
 /** Only production may be indexed (staging and local also send an X-Robots-Tag header, see next.config.ts). */
 export const IS_INDEXABLE = process.env.VERCEL_ENV === 'production'
 
-export const SITE_NAME = 'Avenue Real Estate'
+export const SITE_NAME = 'PRO Realty'
 
 const OG_LOCALE: Record<Lang, string> = { hy: 'hy_AM', en: 'en_US', ru: 'ru_RU' }
 

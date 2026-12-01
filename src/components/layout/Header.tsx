@@ -88,7 +88,7 @@ function FavoritesLink({ className }: { className?: string }) {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.4, opacity: 0 }}
             transition={{ type: "spring", stiffness: 500, damping: 22 }}
-            className="absolute -top-0.5 -right-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-brand-bright px-1 text-[0.68rem] font-bold text-ink"
+            className="absolute -top-0.5 -right-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-brand-bright px-1 text-[0.68rem] font-bold text-night"
             aria-hidden="true"
           >
             {favorites.length}

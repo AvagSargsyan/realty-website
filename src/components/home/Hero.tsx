@@ -77,7 +77,7 @@ function BgLines() {
 
 /**
  * Scroll-down hint: an icon-only round button (same shape as the carousel arrows) with a thin
- * logo-orange arrow that drifts down. Bottom-left of the hero, under the text column and clear of
+ * logo-gold arrow that drifts down. Bottom-left of the hero, under the text column and clear of
  * the mosaic. Jumps to the next section; fades out once the visitor starts scrolling.
  * The visible design has no text; the label is kept for screen readers.
  */
@@ -119,7 +119,7 @@ function ScrollCue() {
 /**
  * Home hero, "Stepped mosaic": text left; right, a staggered mosaic of property photos
  * (one tall residential tower + a luxury villa and a modern apartment building stacked),
- * soft shadows, ruled lines behind and a short logo-orange bar.
+ * soft shadows, ruled lines behind and a short logo-gold bar.
  */
 export function Hero({ districts, content }: { districts: ListingDistrict[]; content: HeroContent }) {
   const tiles = [

@@ -34,7 +34,7 @@ export async function GET(req: Request, { params }: RouteContext<'/og/[locale]/p
   const t = DICTS[locale]
   const photo = await coverDataUrl(l.photos[0]?.og ?? l.photos[0]?.card, new URL(req.url).origin)
   // Only USD here: the image is shared once, while visitors choose their currency on the site
-  const price = `${formatPrice(l.priceUsd, 'USD', locale, { USD: 1, AMD: 1, RUB: 1 })}${l.deal === 'rent' ? ` ${t.card.perMonth}` : ''}`
+  const price = `${formatPrice(l.priceUsd, 'USD', locale, { USD: 1, AMD: 1, RUB: 1, EUR: 1 })}${l.deal === 'rent' ? ` ${t.card.perMonth}` : ''}`
   const facts = [t.type[l.type], `${formatNumber(l.area, locale)} ${t.units.sqm}`, ...(l.rooms > 0 ? [t.card.rooms(l.rooms)] : []), l.district.name]
 
   return new ImageResponse(
@@ -58,7 +58,7 @@ export async function GET(req: Request, { params }: RouteContext<'/og/[locale]/p
           <LogoMark width={170} />
         </div>
         <div style={{ position: 'absolute', left: 56, right: 56, bottom: 48, display: 'flex', flexDirection: 'column', color: COLORS.white }}>
-          <div style={{ display: 'flex', fontSize: 26, fontWeight: 800, letterSpacing: 3, color: COLORS.orange, textTransform: 'uppercase' }}>{t.deal[l.deal]}</div>
+          <div style={{ display: 'flex', fontSize: 26, fontWeight: 800, letterSpacing: 3, color: COLORS.gold, textTransform: 'uppercase' }}>{t.deal[l.deal]}</div>
           <div style={{ display: 'flex', fontSize: 76, fontWeight: 800, lineHeight: 1.05, marginTop: 8 }}>{price}</div>
           <div style={{ display: 'flex', fontSize: 32, fontWeight: 700, marginTop: 14, color: COLORS.mist }}>{facts.join('  ·  ')}</div>
         </div>

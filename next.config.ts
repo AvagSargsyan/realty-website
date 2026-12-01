@@ -27,7 +27,7 @@ const nextConfig: NextConfig = {
     root: path.resolve(dirname),
   },
   // The share-image routes read these fonts from disk (src/app/og/shared.tsx)
-  outputFileTracingIncludes: { '/og/**': ['./assets/og-fonts/**'] },
+  outputFileTracingIncludes: { '/og/**': ['./assets/og-fonts/**', './public/brand/logo-on-dark.svg'] },
   // No "X-Powered-By: Next.js" header (tells attackers which framework to look up)
   poweredByHeader: false,
   async headers() {

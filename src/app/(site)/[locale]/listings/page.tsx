@@ -20,7 +20,7 @@ import {
 import { findByCodes, getDistricts, getListingIndex } from '@/lib/listings'
 import { pageMetadata } from '@/lib/seo'
 import { getSiteSettings } from '@/lib/settings'
-import type { Currency } from '@/types'
+import { CURRENCY_CODES, type Currency } from '@/types'
 
 type SearchParams = Record<string, string | string[] | undefined>
 const reader = (sp: SearchParams) => ({
@@ -82,7 +82,7 @@ export default async function ListingsPage({ params, searchParams }: PageProps<'
   const q = p.get('q')
   if (q !== null) {
     const cur = p.get('cur')
-    const shown: Currency = cur === 'AMD' || cur === 'RUB' ? cur : 'USD'
+    const shown: Currency = CURRENCY_CODES.includes(cur as Currency) ? (cur as Currency) : 'USD'
     const parsed = q.trim() ? parseQuery(q, districtNames, settings.rates, shown) : null
     const next: Filters = parsed ? { ...EMPTY, ...parsed } : { ...EMPTY, text: q.trim() || undefined }
     const qs = writeFilters(next, p).toString()

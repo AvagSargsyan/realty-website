@@ -12,11 +12,13 @@ export type SiteSettings = {
   phone: string
   phoneHref: string
   whatsappHref: string
+  /** Empty when no Viber number is set */
+  viberHref?: string
   email: string
   address: string
   hours: string
-  socials: { facebook?: string; instagram?: string; telegram?: string }
-  rates: { USD: number; AMD: number; RUB: number }
+  socials: { facebook?: string; instagram?: string; tiktok?: string; telegram?: string; youtube?: string }
+  rates: { USD: number; AMD: number; RUB: number; EUR: number }
 }
 
 /** Cache tag cleared when the admin saves anything (see revalidateSite). */
@@ -37,14 +39,19 @@ async function loadSiteSettings(locale: Lang): Promise<SiteSettings> {
     phone: s.phone,
     phoneHref: `tel:${s.phone.replace(/[^\d+]/g, '')}`,
     whatsappHref: `https://wa.me/${s.whatsapp}`,
+    // viber://chat opens a chat with a number in the Viber app (phones and desktop)
+    viberHref: s.viber ? `viber://chat?number=%2B${s.viber}` : undefined,
     email: s.email,
     address: s.address,
     hours: s.hours ?? '',
     socials: {
       facebook: s.socials?.facebook || undefined,
       instagram: s.socials?.instagram || undefined,
+      tiktok: s.socials?.tiktok || undefined,
       telegram: s.socials?.telegram || undefined,
+      youtube: s.socials?.youtube || undefined,
     },
-    rates: { USD: 1, AMD: s.rates.amd, RUB: s.rates.rub },
+    // Fallback for a database saved before the EUR rate existed
+    rates: { USD: 1, AMD: s.rates.amd, RUB: s.rates.rub, EUR: s.rates.eur ?? 0.86 },
   }
 }

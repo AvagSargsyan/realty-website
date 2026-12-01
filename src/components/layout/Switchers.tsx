@@ -24,6 +24,7 @@ export const CURRENCIES: { value: Currency; symbol: string }[] = [
   { value: "USD", symbol: "$" },
   { value: "AMD", symbol: "֏" },
   { value: "RUB", symbol: "₽" },
+  { value: "EUR", symbol: "€" },
 ]
 
 /** Switch language by moving to the same page under another locale: /hy/listings?x=1 -> /en/listings?x=1 */
@@ -33,7 +34,7 @@ function useSetLang() {
   return (next: Lang) => {
     const rest = pathname.split("/").slice(2).join("/")
     // Remembered for `/`, which the proxy redirects to the visitor's language
-    document.cookie = `avenue.lang=${next}; path=/; max-age=31536000; samesite=lax`
+    document.cookie = `pro.lang=${next}; path=/; max-age=31536000; samesite=lax`
     navigate(`/${next}${rest ? `/${rest}` : ""}${window.location.search}`)
   }
 }

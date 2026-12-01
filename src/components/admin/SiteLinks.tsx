@@ -22,7 +22,7 @@ function useLabel(key: keyof typeof LABELS) {
 export function OpenSiteLink() {
   const label = useLabel('open')
   return (
-    <a href="/" target="_blank" rel="noreferrer" className="avenue-site-link">
+    <a href="/" target="_blank" rel="noreferrer" className="brand-site-link">
       {label}
       <ExternalLink aria-hidden="true" />
     </a>
@@ -38,7 +38,7 @@ export function ThemeSwitch() {
   const label = useLabel('theme')
   const isDark = theme === 'dark'
   return (
-    <button type="button" className="avenue-theme-switch" onClick={() => setTheme(isDark ? 'light' : 'dark')} aria-label={label} title={label}>
+    <button type="button" className="brand-theme-switch" onClick={() => setTheme(isDark ? 'light' : 'dark')} aria-label={label} title={label}>
       {isDark ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}
     </button>
   )
@@ -51,10 +51,10 @@ export function ThemeSwitch() {
 export function LoginExtras() {
   const label = useLabel('back')
   return (
-    <div className="avenue-login-extras">
+    <div className="brand-login-extras">
       {/* Plain <a>: the site is a separate app (its own root layout), so this is a full page load anyway */}
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-      <a href="/" className="avenue-site-link">
+      <a href="/" className="brand-site-link">
         <ArrowLeft aria-hidden="true" />
         {label}
       </a>

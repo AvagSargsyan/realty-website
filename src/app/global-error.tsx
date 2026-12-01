@@ -9,7 +9,7 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
   return (
     <html lang="hy">
       <body style={{ margin: 0, fontFamily: 'system-ui, sans-serif', colorScheme: 'light dark' }}>
-        <title>Avenue Real Estate</title>
+        <title>PRO Realty</title>
         <main style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 24, textAlign: 'center' }}>
           <div>
             <p style={{ fontSize: 22, fontWeight: 700, margin: 0 }}>Ինչ-որ բան այն չէ · Something went wrong · Что-то пошло не так</p>

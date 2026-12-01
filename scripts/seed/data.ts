@@ -18,9 +18,9 @@ export const DISTRICTS: { key: string; region: 'yerevan' | 'kotayk'; name: { hy:
 
 // ---------- Sample agents (placeholders, clearly fictional) ----------
 export const AGENTS = [
-  { email: 'anna.sample@avenue.test', phone: '+374 93 77 22 71', whatsapp: '37493772271', languages: ['hy', 'en', 'ru'], name: { hy: 'Աննա Հակոբյան', en: 'Anna Hakobyan', ru: 'Анна Акопян' } },
-  { email: 'davit.sample@avenue.test', phone: '+374 93 77 22 72', whatsapp: '37493772272', languages: ['hy', 'ru'], name: { hy: 'Դավիթ Սարգսյան', en: 'Davit Sargsyan', ru: 'Давит Саргсян' } },
-  { email: 'mariam.sample@avenue.test', phone: '+374 93 77 22 73', whatsapp: '37493772273', languages: ['hy', 'en'], name: { hy: 'Մարիամ Գրիգորյան', en: 'Mariam Grigoryan', ru: 'Мариам Григорян' } },
+  { email: 'anna.sample@prorealty.test', phone: '+374 93 77 22 71', whatsapp: '37493772271', languages: ['hy', 'en', 'ru'], name: { hy: 'Աննա Հակոբյան', en: 'Anna Hakobyan', ru: 'Анна Акопян' } },
+  { email: 'davit.sample@prorealty.test', phone: '+374 93 77 22 72', whatsapp: '37493772272', languages: ['hy', 'ru'], name: { hy: 'Դավիթ Սարգսյան', en: 'Davit Sargsyan', ru: 'Давит Саргсян' } },
+  { email: 'mariam.sample@prorealty.test', phone: '+374 93 77 22 73', whatsapp: '37493772273', languages: ['hy', 'en'], name: { hy: 'Մարիամ Գրիգորյան', en: 'Mariam Grigoryan', ru: 'Мариам Григорян' } },
 ] as const
 
 // ---------- Photo pools (Unsplash, free licence) ----------

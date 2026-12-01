@@ -3,6 +3,8 @@
  * (Site settings) and read with getSiteSettings / useSettings.
  */
 export const config = {
-  brand: 'Avenue',
-  brandTagline: 'Real Estate Agency',
+  /** Short name: page titles, emails, admin */
+  brand: 'PRO Realty',
+  /** As written in the logo */
+  brandFull: 'PRO Real Estate Agency',
 }

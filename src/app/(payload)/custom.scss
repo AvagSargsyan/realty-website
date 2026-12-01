@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   Admin theme: the public site's "Petrol & Ember" look on Payload's admin.
+   Admin theme: the public site's petrol look with PRO Realty's gold on Payload's admin.
    Payload draws everything from a grey ramp (--color-base-0…1000); its dark theme reads the same
    ramp backwards. Replacing the greys with petrol-tinted ones gives both themes the site's colours:
    light = white / mist / near-black petrol, dark = the site's night petrol surfaces.
@@ -28,12 +28,12 @@
   --color-base-950: #061014;
   --color-base-1000: #02080a;
 
-  --avenue-primary: #0c4a60; /* site --iris */
-  --avenue-primary-hover: #125a74;
-  --avenue-orange: #ea8435;
+  --brand-primary: #0c4a60; /* site --iris */
+  --brand-primary-hover: #125a74;
+  --brand-gold: #a29167; /* the logo's gold */
 
   --font-body: 'Inter Variable', 'Noto Sans Armenian Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --avenue-font-heading: 'Manrope Variable', 'Noto Sans Armenian Variable', system-ui, sans-serif;
+  --brand-font-heading: 'Manrope Variable', 'Noto Sans Armenian Variable', system-ui, sans-serif;
 
   /* Crisp corners, like the site */
   --style-radius-s: 3px;
@@ -42,14 +42,14 @@
 }
 
 html[data-theme='dark'] {
-  --avenue-primary: #13617d;
-  --avenue-primary-hover: #1a7092;
+  --brand-primary: #13617d;
+  --brand-primary-hover: #1a7092;
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--avenue-font-heading);
+  font-family: var(--brand-font-heading);
   letter-spacing: -0.01em;
 }
 
@@ -62,34 +62,40 @@ h1 {
 /* Primary buttons (Save, Publish, Create, Log in) in the site's petrol instead of near-black.
    :not(.btn--disabled): unlayered rules beat Payload's disabled style regardless of specificity. */
 .btn--style-primary:not(.btn--disabled) {
-  --bg-color: var(--avenue-primary);
-  --hover-bg: var(--avenue-primary-hover);
+  --bg-color: var(--brand-primary);
+  --hover-bg: var(--brand-primary-hover);
   --color: #ffffff;
   --hover-color: #ffffff;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--avenue-orange) 35%, transparent);
+  background: color-mix(in srgb, var(--brand-gold) 40%, transparent);
 }
 
 /* ---------- Branding (src/components/admin) ---------- */
-.avenue-admin-logo {
-  color: var(--theme-text);
-
-  svg {
-    display: block;
-    width: 180px;
-    height: auto;
-  }
+/* Two logo files; show the one for the admin's theme */
+.brand-admin-logo img {
+  display: block;
+  width: 200px;
+  height: auto;
 }
 
-.avenue-admin-icon {
+.brand-admin-logo__dark,
+html[data-theme='dark'] .brand-admin-logo__light {
+  display: none !important;
+}
+
+html[data-theme='dark'] .brand-admin-logo__dark {
+  display: block !important;
+}
+
+.brand-admin-icon {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.avenue-site-link {
+.brand-site-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -111,7 +117,7 @@ h1 {
 }
 
 /* In the sidebar: a separated row at the end of the links */
-.nav .avenue-site-link {
+.nav .brand-site-link {
   margin-top: calc(var(--base) * 0.75);
   padding-top: calc(var(--base) * 0.75);
   border-top: 1px solid var(--theme-elevation-100);
@@ -119,7 +125,7 @@ h1 {
 }
 
 /* Login screen: back link on the left, theme switch on the right */
-.avenue-login-extras {
+.brand-login-extras {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -127,7 +133,7 @@ h1 {
 }
 
 /* Theme switch (admin header and login screen), sized like Payload's header buttons */
-.avenue-theme-switch {
+.brand-theme-switch {
   display: grid;
   place-items: center;
   width: 32px;

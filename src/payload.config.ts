@@ -33,7 +33,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     meta: {
-      titleSuffix: ' · Avenue admin',
+      titleSuffix: ' · PRO Realty admin',
       icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' }],
     },
     // The site's look in the admin: colours and fonts in src/app/(payload)/custom.scss,

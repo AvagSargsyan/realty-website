@@ -8,6 +8,7 @@ import { NavigationProgress } from '@/components/providers/navigation-progress'
 import { SettingsProvider } from '@/components/providers/SettingsProvider'
 import { ThemeSync } from '@/components/providers/ThemeSync'
 import { ToastProvider } from '@/components/ui/toast'
+import { config } from '@/config'
 import { THEME_COLORS, THEME_SCRIPT } from '@/lib/theme'
 import { LocaleProvider } from '@/i18n/client'
 import { isLocale, LOCALES } from '@/i18n/config'
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
   const { locale } = await params
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: 'Avenue Real Estate Agency', template: `%s · ${SITE_NAME}` },
+    title: { default: config.brandFull, template: `%s · ${SITE_NAME}` },
     description: isLocale(locale) ? DICTS[locale].footer.tagline : undefined,
     icons: { icon: '/favicon.svg' },
   }

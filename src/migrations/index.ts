@@ -4,6 +4,7 @@ import * as migration_20261111_133018_home_page from './20261111_133018_home_pag
 import * as migration_20261111_133757_lead_ip_hash from './20261111_133757_lead_ip_hash';
 import * as migration_20261113_183435_pages from './20261113_183435_pages';
 import * as migration_20261113_184337_reviews from './20261113_184337_reviews';
+import * as migration_20261201_081416_rebrand_settings from './20261201_081416_rebrand_settings';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261113_184337_reviews.up,
     down: migration_20261113_184337_reviews.down,
-    name: '20261113_184337_reviews'
+    name: '20261113_184337_reviews',
+  },
+  {
+    up: migration_20261201_081416_rebrand_settings.up,
+    down: migration_20261201_081416_rebrand_settings.down,
+    name: '20261201_081416_rebrand_settings'
   },
 ];

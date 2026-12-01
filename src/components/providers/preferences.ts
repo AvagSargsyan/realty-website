@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useSyncExternalStore } from 'react'
 import { THEME_COLORS, THEME_STORAGE_KEY } from '@/lib/theme'
-import type { Currency, Theme } from '@/types'
+import { CURRENCY_CODES, type Currency, type Theme } from '@/types'
 
 /**
  * Visitor preferences kept in the browser (as in the demo): theme, currency, saved listings.
@@ -13,7 +13,7 @@ import type { Currency, Theme } from '@/types'
  * class before the first paint (see THEME_SCRIPT in lib/theme.ts).
  */
 
-const KEYS = { theme: THEME_STORAGE_KEY, currency: 'avenue.currency', favorites: 'avenue.favorites' } as const
+const KEYS = { theme: THEME_STORAGE_KEY, currency: 'pro.currency', favorites: 'pro.favorites' } as const
 type Key = keyof typeof KEYS
 
 const listeners = new Set<() => void>()
@@ -75,7 +75,9 @@ function usePref<T>(key: Key, fallback: T) {
 const NO_FAVORITES: number[] = []
 
 export function useCurrency() {
-  return usePref<Currency>('currency', 'USD')
+  const [value, set] = usePref<Currency>('currency', 'USD')
+  // A stored value from an older version (or edited by hand) falls back to USD
+  return [CURRENCY_CODES.includes(value) ? value : 'USD', set] as const
 }
 
 export function useFavorites() {

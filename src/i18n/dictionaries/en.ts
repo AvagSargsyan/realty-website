@@ -58,7 +58,6 @@ const en = {
     privacy: "Privacy policy",
     terms: "Terms of use",
     rights: "All rights reserved.",
-    demo: "Demo version: sample data only",
     staff: "Staff login",
   },
   preview: {
@@ -76,7 +75,7 @@ const en = {
   },
   home: {
     hero: {
-      eyebrow: "Avenue Real Estate · Yerevan",
+      eyebrow: "PRO Realty · Yerevan",
       title: "Find a home you’ll love in Yerevan",
       intro: "Apartments, houses and commercial space for sale and rent, chosen and checked by our agents.",
       scroll: "Scroll down",
@@ -104,12 +103,12 @@ const en = {
       count: (n: number) => `${n} ${n === 1 ? "listing" : "listings"}`,
     },
     exclusive: {
-      eyebrow: "Only at Avenue",
+      eyebrow: "Only at PRO Realty",
       title: "Exclusive listings",
       intro: "Properties you’ll only find with us.",
     },
     rows: {
-      newest: "New on Avenue",
+      newest: "New at PRO Realty",
       rent: "For rent",
     },
     viewAll: "View all",
@@ -128,7 +127,7 @@ const en = {
       title: "What our clients say",
       onGoogle: "on Google",
       basedOn: (n: number) => `based on ${n} reviews`,
-      sample: "Sample reviews for the demo",
+      sample: "Sample reviews",
       items: [
         { name: "Anna M.", role: "Bought a 3-room apartment in Arabkir", text: "They only showed us flats that actually matched what we asked for, and handled all the paperwork. We moved in within a month." },
         { name: "Davit K.", role: "Sold a house in Nor Nork", text: "Honest valuation, great photos and regular updates. The house sold faster, and for more, than we expected." },
@@ -256,7 +255,7 @@ const en = {
     photosNote: "You can send photos on WhatsApp after submitting.",
     send: "Submit property",
     successTitle: "Thank you, we’ve got it!",
-    successBody: "An Avenue agent will call you within one working day.",
+    successBody: "A PRO Realty agent will call you within one working day.",
     another: "Submit another property",
   },
   faq: {
@@ -264,7 +263,7 @@ const en = {
     intro: "Short answers to what clients ask us most often.",
     items: [
       { q: "How do I arrange a viewing?", a: "Call us, write on WhatsApp or send a request from the property page. We’ll agree a time that suits you, including evenings and weekends." },
-      { q: "What does it cost to sell with Avenue?", a: "The valuation and photos are free. We only charge a commission once the property is sold, at a rate agreed in writing before we start." },
+      { q: "What does it cost to sell with PRO Realty?", a: "The valuation and photos are free. We only charge a commission once the property is sold, at a rate agreed in writing before we start." },
       { q: "Can I buy or rent from abroad?", a: "Yes. We arrange video viewings, check the documents and can complete the deal with a power of attorney." },
       { q: "Which documents do I need to sell?", a: "Usually the ownership certificate, the owners’ passports and, if there are co-owners, their consent. We’ll go through everything with you before listing." },
       { q: "Are prices negotiable?", a: "Often, yes. We’ll tell you how flexible the owner is and help you make an offer." },
@@ -273,9 +272,9 @@ const en = {
     more: "Still have a question?",
   },
   info: {
-    about: { title: "About Avenue", body: ["Avenue Real Estate Agency helps people buy, sell and rent property in Yerevan and the towns nearby.", "Our agents know every district, check each listing before it goes live and stay with you until the deal is done."] },
-    privacy: { title: "Privacy policy", body: ["When you send a request or a message through this website, we store your name, phone number, email (if you give one) and message so that we can reply to you.", "We don’t share your details with anyone else, and you can ask us to delete them at any time.", "This website is a personal learning project: its listings, prices and reviews are samples."] },
-    terms: { title: "Terms of use", body: ["This website is a personal learning project. Its listings, prices and reviews are samples, not real offers.", "Prices in AMD and RUB are converted from US dollars for reference only."] },
+    about: { title: "About PRO Realty", body: ["PRO Realty is a real estate agency in Yerevan. We help people buy, sell and rent apartments, houses, villas and commercial space in every district of the city.", "Our managers and agents find properties that match your needs, wishes and budget, with the right balance of price and quality. The listings on this site are updated every day, and the filters make it quick to find the right one.", "Our aim is simple: to be the partner you can rely on when you buy, sell or rent property."] },
+    privacy: { title: "Privacy policy", body: ["When you send a request or a message through this website, we store your name, phone number, email (if you give one) and message so that we can reply to you.", "We don’t share your details with anyone else, and you can ask us to delete them at any time.", "To ask about your data or have it deleted, write to us at the email address on the Contact page."] },
+    terms: { title: "Terms of use", body: ["Listings on this website are for information. Prices, availability and details can change, so please confirm them with our agent before making a decision.", "Prices in AMD, RUB and EUR are converted from US dollars for reference only."] },
   },
   notFound: { title: "Page not found", body: "The page you’re looking for doesn’t exist.", back: "Back to home" },
   error: { title: "Something went wrong", body: "We couldn’t load this page. Please try again in a moment.", retry: "Try again", back: "Back to home" },

@@ -4,7 +4,7 @@
  * client module gets a client reference, not the value. That silently dropped the theme-color meta tag.
  */
 
-export const THEME_STORAGE_KEY = 'avenue.theme'
+export const THEME_STORAGE_KEY = 'pro.theme'
 
 /** Browser UI colour (phone address bar) for each theme */
 export const THEME_COLORS = { light: '#ffffff', dark: '#0a161b' }

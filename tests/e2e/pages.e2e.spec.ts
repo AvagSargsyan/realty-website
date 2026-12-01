@@ -22,7 +22,7 @@ async function findLead(name: string) {
 test('the text pages load', async ({ page }) => {
   for (const [path, heading] of [
     ['/faq', 'Frequently asked questions'],
-    ['/about', 'About Avenue'],
+    ['/about', 'About PRO Realty'],
     ['/privacy', 'Privacy policy'],
     ['/terms', 'Terms of use'],
   ]) {
