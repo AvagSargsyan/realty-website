@@ -57,7 +57,7 @@ function HeaderSearch({ className, overlay = false, id = "header-search" }: { cl
           "h-10 w-full rounded-md border pr-11 pl-10 text-sm transition-colors outline-none",
           overlay
             ? "border-white/25 bg-white/10 text-white backdrop-blur-md placeholder:text-white/70 hover:border-white/45 focus:border-white focus:bg-white/15"
-            : "border-line bg-surface text-ink placeholder:text-muted-ink/80 hover:border-iris-ink/40 focus:border-iris-ink focus:bg-background",
+            : "border-line bg-surface text-ink placeholder:text-muted-ink/80 hover:border-iris-ink/40 focus:border-iris-ink focus:bg-background focus-visible:ring-2 focus-visible:ring-iris-ink/25",
         )}
       />
       <button

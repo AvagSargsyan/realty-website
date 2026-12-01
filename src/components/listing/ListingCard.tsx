@@ -188,7 +188,8 @@ export function ListingCard({ listing, className, priority }: { listing: Listing
         </div>
 
         <h3 className="mt-1.5 font-heading text-[1.08rem] leading-snug font-bold text-ink">
-          <Link href={href} className="decoration-ink/30 underline-offset-4 outline-none group-hover:underline after:absolute after:inset-0 after:z-0 after:content-[''] focus-visible:underline">
+          {/* The link covers the whole card (after:inset-0), so keyboard focus outlines the whole card */}
+          <Link href={href} className="decoration-ink/30 underline-offset-4 outline-none group-hover:underline after:absolute after:-inset-2 after:z-0 after:rounded-md after:content-[''] focus-visible:underline focus-visible:after:outline-2 focus-visible:after:outline-iris-ink focus-visible:after:outline-solid">
             {title}
           </Link>
         </h3>

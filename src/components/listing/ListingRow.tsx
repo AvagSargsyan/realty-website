@@ -54,7 +54,8 @@ export function ListingRow({ listing, className }: { listing: Listing; className
           {listing.tags.includes("newConstruction") && <span className="text-iris-ink">{t.tag.newConstruction}</span>}
         </div>
         <h3 className="mt-1.5 font-heading text-lg leading-snug font-bold text-ink">
-          <Link href={href} className="decoration-ink/30 underline-offset-4 outline-none group-hover:underline after:absolute after:inset-0 after:content-[''] focus-visible:underline">
+          {/* Covers the whole row, so keyboard focus outlines the whole row */}
+          <Link href={href} className="decoration-ink/30 underline-offset-4 outline-none group-hover:underline after:absolute after:-inset-2 after:rounded-md after:content-[''] focus-visible:underline focus-visible:after:outline-2 focus-visible:after:outline-iris-ink focus-visible:after:outline-solid">
             {title}
           </Link>
         </h3>

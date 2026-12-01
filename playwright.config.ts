@@ -32,9 +32,11 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], channel: 'chromium' },
     },
   ],
+  // CI tests the production build (built after seeding, see .github/workflows/ci.yml); locally the dev server
   webServer: {
-    command: 'pnpm dev',
-    reuseExistingServer: true,
+    command: process.env.CI ? 'pnpm start' : 'pnpm dev',
+    reuseExistingServer: !process.env.CI,
     url: 'http://localhost:3000',
+    timeout: 180_000,
   },
 })
