@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { Hero } from '@/components/home/Hero'
-import { PopularTiles, Reviews, SellCta, Services } from '@/components/home/HomeSections'
+import { PopularTiles, SellCta, Services } from '@/components/home/HomeSections'
 import { CategoryRow, ExclusiveCarousel } from '@/components/home/ListingRails'
 import { isLocale } from '@/i18n/config'
 import { getHomeContent } from '@/lib/home'
@@ -46,7 +46,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <CategoryRow rail={home.row1} className="pt-16 md:pt-24" />
       <CategoryRow rail={home.row2} className="pt-16 md:pt-20" />
       <Services content={home.services} />
-      <Reviews content={home.reviews} />
+      {/* No reviews section: the samples weren't PRO Realty's. It can return with their real Google reviews (Phase C). */}
       <SellCta content={home.cta} />
     </>
   )
