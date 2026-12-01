@@ -2,8 +2,8 @@
 
 import {
   AirVent, AppWindow, ArrowDownRight, ArrowUpDown, Baby, Bath, BedDouble, Building2, ChevronRight, DoorClosed, DoorOpen, Droplets, Fence, Flame,
-  GlassWater, Hammer, Heart, Heater, Layers, LandPlot, MapPin, MessageCircle, Mountain, MoveVertical, Phone, Refrigerator, Route, Ruler, Send,
-  Share2, ShieldCheck, Siren, Sofa, SquareParking, Sun, TreePine, Trees, Waves, Wifi, Zap,
+  GlassWater, Hammer, Heart, Heater, Layers, LandPlot, MapPin, MessageCircle, Mountain, MoveVertical, Phone, PhoneCall, Refrigerator, Route, Ruler,
+  Send, ShieldCheck, Siren, Sofa, SquareParking, Sun, TreePine, Trees, Waves, Wifi, Zap,
   type LucideIcon,
 } from "lucide-react"
 import { Link, useT } from "@/i18n/client"
@@ -14,7 +14,7 @@ import { TagBadge } from "@/components/listing/ListingCard"
 import { CategoryRow } from "@/components/home/ListingRails"
 import { Gallery } from "@/components/property/Gallery"
 import { RequestDialog } from "@/components/property/RequestDialog"
-import { useToast } from "@/components/ui/toast"
+import { ShareMenu } from "@/components/property/ShareMenu"
 import { formatNumber, priceUnit } from "@/lib/format"
 import { REGION_NAMES } from "@/lib/regions"
 import { listingsHref } from "@/lib/search"
@@ -45,26 +45,12 @@ export function PropertyView({ listing: l, similar, similarTotal }: { listing: L
   const { isFavorite, toggleFavorite } = useFavorites()
   const { price, perSqm } = usePrice()
   const settings = useSettings()
-  const toast = useToast()
   const title = l.title
 
   const saved = isFavorite(l.id)
   const unit = priceUnit(l.deal, t.card)
   const updated = new Intl.DateTimeFormat(DATE_LOCALE[lang], { dateStyle: "long" }).format(new Date(l.updatedAt))
   const whatsapp = `${settings.whatsappHref}?text=${encodeURIComponent(t.property.whatsappText(title, l.id))}`
-
-  const share = async () => {
-    const url = window.location.href
-    try {
-      if (navigator.share) await navigator.share({ title, url })
-      else {
-        await navigator.clipboard.writeText(url)
-        toast.show(t.property.linkCopied)
-      }
-    } catch {
-      /* the user closed the share sheet, or the clipboard is blocked */
-    }
-  }
 
   const facts: { icon: LucideIcon; label: string; value: string }[] = [
     { icon: Ruler, label: t.property.facts.area, value: `${formatNumber(l.area, lang)} ${t.units.sqm}` },
@@ -206,10 +192,18 @@ export function PropertyView({ listing: l, similar, similarTotal }: { listing: L
                   <Phone className="size-4" aria-hidden="true" />
                   {t.property.call} · {settings.phone}
                 </a>
-                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={cn(actionBtn, "border border-line bg-background text-ink hover:border-iris-ink hover:text-iris-ink")}>
-                  <MessageCircle className="size-4" aria-hidden="true" />
-                  {t.property.whatsapp}
-                </a>
+                <div className={cn("grid gap-2.5", settings.viberHref && "grid-cols-2")}>
+                  <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={cn(actionBtn, "border border-line bg-background text-ink hover:border-iris-ink hover:text-iris-ink")}>
+                    <MessageCircle className="size-4" aria-hidden="true" />
+                    {t.property.whatsapp}
+                  </a>
+                  {settings.viberHref && (
+                    <a href={settings.viberHref} className={cn(actionBtn, "border border-line bg-background text-ink hover:border-iris-ink hover:text-iris-ink")}>
+                      <PhoneCall className="size-4" aria-hidden="true" />
+                      {t.property.viber}
+                    </a>
+                  )}
+                </div>
                 <RequestDialog
                   title={title}
                   code={l.id}
@@ -223,10 +217,7 @@ export function PropertyView({ listing: l, similar, similarTotal }: { listing: L
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-2.5">
-                <button type="button" onClick={share} className="btn h-11 text-ink hover:bg-surface">
-                  <Share2 className="size-4" aria-hidden="true" />
-                  {t.property.share}
-                </button>
+                <ShareMenu title={title} className="btn h-11 text-ink hover:bg-surface data-[state=open]:bg-surface" />
                 <button type="button" onClick={() => toggleFavorite(l.id)} aria-pressed={saved} className="btn h-11 text-ink hover:bg-surface">
                   <Heart className={cn("size-4 transition-[color,fill]", saved && "fill-brand text-brand")} aria-hidden="true" />
                   {saved ? t.card.saved : t.card.save}
@@ -257,6 +248,11 @@ export function PropertyView({ listing: l, similar, similarTotal }: { listing: L
           <a href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label={t.property.whatsapp} className="btn h-11 border border-line px-3.5 text-ink">
             <MessageCircle className="size-5" aria-hidden="true" />
           </a>
+          {settings.viberHref && (
+            <a href={settings.viberHref} aria-label={t.property.viber} className="btn h-11 border border-line px-3.5 text-ink">
+              <PhoneCall className="size-5" aria-hidden="true" />
+            </a>
+          )}
           <a href={settings.phoneHref} className="btn-primary h-11 px-5">
             <Phone className="size-4" aria-hidden="true" />
             {t.property.call}

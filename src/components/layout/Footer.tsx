@@ -57,6 +57,7 @@ export function Footer() {
         { to: "/about", label: t.footer.about },
         { to: "/faq", label: t.footer.faq },
         { to: "/submit", label: t.footer.submit },
+        { to: "/find", label: t.find.nav },
         { to: "/contact", label: t.nav.contact },
       ],
     },

@@ -235,6 +235,7 @@ export function Header({ search = "" }: { search?: string }) {
                       { to: "/listings?deal=daily", label: t.nav.daily },
                       { to: "/listings?tag=hot", label: t.nav.top },
                       ...navItems.slice(2),
+                      { to: "/find", label: t.find.nav },
                       { to: "/favorites", label: t.nav.favorites },
                     ].map((item) => (
                       <Link

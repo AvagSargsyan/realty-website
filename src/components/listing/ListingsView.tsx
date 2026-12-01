@@ -2,7 +2,7 @@
 
 import { usePathname, useSearchParams } from "next/navigation"
 import { LayoutGrid, LoaderCircle, Rows3, SearchX, SlidersHorizontal, X } from "lucide-react"
-import { useT } from "@/i18n/client"
+import { Link, useT } from "@/i18n/client"
 import { useNavigate } from "@/components/providers/navigation-progress"
 import { usePrice } from "@/components/providers/usePrice"
 import { FilterPanel } from "@/components/filters/FilterPanel"
@@ -162,9 +162,15 @@ export function ListingsView({ filters, sort, view, page, visible, total, counts
       <SearchX className="size-10 text-muted-ink" aria-hidden="true" />
       <h2 className="mt-4 text-xl font-bold text-ink">{t.listings.empty.title}</h2>
       <p className="mt-2 max-w-sm text-muted-ink">{t.listings.empty.body}</p>
-      <button type="button" onClick={reset} className="btn-primary mt-6">
-        {t.listings.empty.reset}
-      </button>
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <button type="button" onClick={reset} className="btn-primary">
+          {t.listings.empty.reset}
+        </button>
+        {/* Nothing matches: offer the agent's help instead of a dead end */}
+        <Link href="/find" className="btn-secondary">
+          {t.find.emptyCta}
+        </Link>
+      </div>
     </div>
   )
 

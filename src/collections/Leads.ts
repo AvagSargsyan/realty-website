@@ -44,6 +44,7 @@ export const Leads: CollectionConfig = {
             { value: 'request', label: fromDict((d) => d.request.title) },
             { value: 'contact', label: fromDict((d) => d.contact.formTitle) },
             { value: 'submit', label: fromDict((d) => d.submit.title) },
+            { value: 'brief', label: fromDict((d) => d.find.title) },
             { value: 'newsletter', label: label('Newsletter', 'Տեղեկագիր', 'Рассылка') },
           ],
         },

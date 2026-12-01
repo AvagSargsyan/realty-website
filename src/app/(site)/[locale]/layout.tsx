@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 
+import { ContactFab } from '@/components/layout/ContactFab'
 import { Footer } from '@/components/layout/Footer'
 import { Header, HeaderWithSearch } from '@/components/layout/Header'
 import { NavigationProgress } from '@/components/providers/navigation-progress'
@@ -68,6 +69,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<'/[lo
                   {children}
                 </main>
                 <Footer />
+                <ContactFab />
                 {/* Inside this <div>, not directly in <body>: see the note on <head> above */}
                 <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(agencyJsonLd(locale, settings))} />
               </div>

@@ -22,7 +22,8 @@ export type SubmittedProperty = {
 }
 
 export type LeadInput = {
-  kind: 'request' | 'contact' | 'submit'
+  /** "brief" = "Find me a property": the wish summary is in `message` */
+  kind: 'request' | 'contact' | 'submit' | 'brief'
   name: string
   phone: string
   email?: string
@@ -69,7 +70,7 @@ export async function submitLead(input: LeadInput): Promise<LeadResult> {
   const phone = clip(input.phone, 40)
   const email = clip(input.email, 200)
   const message = clip(input.message, 4000)
-  const kind = input.kind === 'request' || input.kind === 'submit' ? input.kind : 'contact'
+  const kind = input.kind === 'request' || input.kind === 'submit' || input.kind === 'brief' ? input.kind : 'contact'
   if (!name || !isPhone(phone) || (email && !isEmail(email))) return { ok: false, error: 'invalid' }
 
   // A message is required except on "Submit a property", where the property details are the point

@@ -366,7 +366,7 @@ export interface District {
  */
 export interface Lead {
   id: number;
-  kind: 'request' | 'contact' | 'submit' | 'newsletter';
+  kind: 'request' | 'contact' | 'submit' | 'brief' | 'newsletter';
   status: 'new' | 'inProgress' | 'done';
   name?: string | null;
   phone?: string | null;

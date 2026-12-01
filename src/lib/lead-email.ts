@@ -7,7 +7,7 @@ import 'server-only'
  * Resend account was created with, which is enough for this project.
  */
 
-const KIND_LABEL = { request: 'Viewing request', contact: 'Contact form', submit: 'Property submitted' } as const
+const KIND_LABEL = { request: 'Viewing request', contact: 'Contact form', submit: 'Property submitted', brief: 'Find me a property' } as const
 
 export type LeadEmail = {
   id: number

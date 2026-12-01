@@ -9,7 +9,7 @@ import type { Lang } from '@/types'
 /** Rebuilt at most once an hour (new listings appear within that time). */
 export const revalidate = 3600
 
-const PAGES = ['', '/listings', '/listings?deal=sale', '/listings?deal=rent', '/about', '/faq', '/contact', '/submit', '/privacy', '/terms']
+const PAGES = ['', '/listings', '/listings?deal=sale', '/listings?deal=rent', '/about', '/faq', '/contact', '/submit', '/find', '/privacy', '/terms']
 
 /** One entry per page and language, each listing its other-language versions (hreflang). */
 function entry(pathFor: (l: Lang) => string, extra: Omit<MetadataRoute.Sitemap[number], 'url'> = {}) {
