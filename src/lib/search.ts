@@ -35,6 +35,7 @@ export type Tile = { key: TileKey; query: ListingQuery; count: number; cover?: P
 export const PRICE_STEPS: Record<Deal, number[]> = {
   sale: [50_000, 100_000, 150_000, 200_000, 300_000, 500_000],
   rent: [500, 1_000, 1_500, 2_000, 3_000, 5_000],
+  daily: [30, 50, 75, 100, 150, 250],
 }
 
 /** Public path of a listing (Link adds the locale): /property/422001/2-room-apartment-on-gai-avenue */

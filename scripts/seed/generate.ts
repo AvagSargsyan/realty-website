@@ -3,9 +3,9 @@
  * Deterministic: the same seed and mix always give the same listings, so
  * generateListings(DEMO) reproduces the demo's 30 listings exactly (same IDs, prices, photos).
  */
-import { LOCATIONS, PHOTO_POOLS, type PhotoPool } from './data'
+import { DISTRICTS, LOCATIONS, PHOTO_POOLS, type PhotoPool } from './data'
 
-type Deal = 'sale' | 'rent'
+type Deal = 'sale' | 'rent' | 'daily'
 type Type = 'apartment' | 'house' | 'commercial' | 'land'
 type L = { hy: string; en: string; ru: string }
 
@@ -23,10 +23,12 @@ export type SampleListing = {
   rooms: number
   bedrooms: number
   bathrooms: number
+  /** Plot size (houses and land), set by enrich() */
+  landArea?: number
   floor: number
   floors: number
   ceiling: number
-  building: 'stone' | 'panel' | 'monolith'
+  building: 'stone' | 'panel' | 'monolith' | 'other'
   condition: 'renovated' | 'average' | 'zero'
   amenities: string[]
   description: L
@@ -34,7 +36,8 @@ export type SampleListing = {
   photos: { id: string; pool: PhotoPool }[]
 }
 
-export type GeneratorOptions = { seed: number; startId: number; mix: [Deal, Type, number][] }
+/** `places`: only these district keys (e.g. the province towns); otherwise the demo's choice by type. */
+export type GeneratorOptions = { seed: number; startId: number; mix: [Deal, Type, number][]; places?: string[] }
 
 /** The demo's exact settings. */
 export const DEMO: GeneratorOptions = {
@@ -50,13 +53,9 @@ export const DEMO: GeneratorOptions = {
   ],
 }
 
-const DISTRICT_NAMES: Record<string, [string, string, string]> = {
-  kentron: ['Կենտրոն', 'Kentron', 'Кентрон'], arabkir: ['Արաբկիր', 'Arabkir', 'Арабкир'], ajapnyak: ['Աջափնյակ', 'Ajapnyak', 'Ачапняк'],
-  avan: ['Ավան', 'Avan', 'Аван'], davtashen: ['Դավթաշեն', 'Davtashen', 'Давташен'], erebuni: ['Էրեբունի', 'Erebuni', 'Эребуни'],
-  kanakerZeytun: ['Քանաքեռ-Զեյթուն', 'Kanaker-Zeytun', 'Канакер-Зейтун'], malatiaSebastia: ['Մալաթիա-Սեբաստիա', 'Malatia-Sebastia', 'Малатия-Себастия'],
-  norNork: ['Նոր Նորք', 'Nor Nork', 'Нор Норк'], shengavit: ['Շենգավիթ', 'Shengavit', 'Шенгавит'],
-  abovyanCity: ['Աբովյան', 'Abovyan', 'Абовян'], tsaghkadzor: ['Ծաղկաձոր', 'Tsaghkadzor', 'Цахкадзор'],
-}
+const DISTRICT_NAMES: Record<string, [string, string, string]> = Object.fromEntries(
+  DISTRICTS.map((d) => [d.key, [d.name.hy, d.name.en, d.name.ru]]),
+)
 
 const APT_AMENITIES = ['heating', 'gas', 'hotWater', 'aircon', 'furniture', 'appliances', 'balcony', 'elevator', 'parking', 'internet', 'security', 'view']
 const HOUSE_AMENITIES = ['heating', 'gas', 'hotWater', 'aircon', 'furniture', 'appliances', 'parking', 'garden', 'pool', 'fireplace', 'security', 'view', 'internet']
@@ -83,7 +82,10 @@ function description(type: Type, deal: Deal, l: { area: number; condition: strin
     average: ['լավ վիճակում', 'well-kept', 'в хорошем состоянии'],
     zero: ['զրոյական վիճակում', 'shell-condition', 'в черновой отделке'],
   } as Record<string, string[]>)[l.condition]
-  const deal3 = deal === 'sale' ? ['Վաճառվում է', 'For sale:', 'Продаётся'] : ['Վարձով է տրվում', 'For rent:', 'Сдаётся']
+  const deal3 =
+    deal === 'sale' ? ['Վաճառվում է', 'For sale:', 'Продаётся']
+    : deal === 'daily' ? ['Օրավարձով տրվում է', 'For daily rent:', 'Посуточно сдаётся']
+    : ['Վարձով է տրվում', 'For rent:', 'Сдаётся']
   if (type === 'land')
     return {
       hy: `${deal3[0]} ${l.area} ք.մ. հողատարածք գեղեցիկ տեսարանով։ Հարմար է առանձնատան կամ հանգստյան տան կառուցման համար։ Կոմունիկացիաները մոտակայքում են։`,
@@ -97,7 +99,7 @@ function description(type: Type, deal: Deal, l: { area: number; condition: strin
   }
 }
 
-export function generateListings({ seed: initialSeed, startId, mix }: GeneratorOptions): SampleListing[] {
+export function generateListings({ seed: initialSeed, startId, mix, places }: GeneratorOptions): SampleListing[] {
   // ---------- seeded random (same algorithm and call order as the demo) ----------
   let seed = initialSeed
   const rand = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296
@@ -148,7 +150,8 @@ export function generateListings({ seed: initialSeed, startId, mix }: GeneratorO
   for (const [deal, type, count] of mix) {
     for (let i = 0; i < count; i++) {
       let loc: (typeof LOCATIONS)[number]
-      if (type === 'land') loc = LOCATIONS.find((l) => l[0] === 'tsaghkadzor')!
+      if (places) loc = pick(LOCATIONS.filter((l) => places.includes(l[0])))
+      else if (type === 'land') loc = LOCATIONS.find((l) => l[0] === 'tsaghkadzor')!
       else if (type === 'house') loc = pick(LOCATIONS.filter((l) => ['avan', 'davtashen', 'norNork', 'ajapnyak', 'abovyanCity', 'tsaghkadzor', 'arabkir'].includes(l[0])))
       else if (type === 'commercial') loc = pick(LOCATIONS.filter((l) => ['kentron', 'arabkir', 'shengavit', 'norNork'].includes(l[0])))
       else loc = rand() < 0.4 ? LOCATIONS[0] : pick(LOCATIONS.filter((l) => l[1] === 'yerevan'))
@@ -170,12 +173,16 @@ export function generateListings({ seed: initialSeed, startId, mix }: GeneratorO
       if (deal === 'sale') {
         const perSqm = { apartment: 1700, house: 1300, commercial: 2000, land: 90 }[type]
         price = round(area * perSqm * mult * (condition === 'renovated' ? 1.1 : condition === 'zero' ? 0.85 : 1) * (0.9 + rand() * 0.3), 1000)
+      } else if (deal === 'daily') {
+        // Per day: about $40–90 for a typical apartment
+        const perSqm = ({ apartment: 0.8, house: 0.45 } as Record<string, number>)[type] ?? 0.8
+        price = round(area * perSqm * mult * (0.9 + rand() * 0.3), 5)
       } else {
         const perSqm = ({ apartment: 11, commercial: 16 } as Record<string, number>)[type]
         price = round(area * perSqm * mult * (0.9 + rand() * 0.3), 50)
       }
       const dropped = rand() < 0.25
-      const oldPriceUsd = dropped ? round(price * (1.05 + rand() * 0.08), deal === 'sale' ? 1000 : 50) : undefined
+      const oldPriceUsd = dropped ? round(price * (1.05 + rand() * 0.08), deal === 'sale' ? 1000 : deal === 'daily' ? 5 : 50) : undefined
 
       const tags: string[] = []
       if (rand() < 0.3) tags.push('exclusive')
@@ -228,4 +235,37 @@ export function generateListings({ seed: initialSeed, startId, mix }: GeneratorO
     })
 
   return shuffle(listings)
+}
+
+const EXTRA_AMENITIES: Record<Type, string[]> = {
+  apartment: ['permanentWater', 'drinkingWater', 'electricity', 'alarm', 'ironDoor', 'euroWindows', 'sunnySide', 'playground', 'park'],
+  house: ['permanentWater', 'drinkingWater', 'electricity', 'alarm', 'ironDoor', 'euroWindows', 'sunnySide', 'closeToRoad'],
+  commercial: ['electricity', 'alarm', 'ironDoor', 'euroWindows', 'closeToRoad'],
+  land: ['electricity', 'drinkingWater', 'closeToRoad'],
+}
+
+/**
+ * Fields added after the demo's generator: plot size, PRO Realty's extra facilities, the "hot" label and
+ * the "other" building type. Uses its own random sequence, so the listings generateListings() makes
+ * (codes, prices, photos) stay exactly as before and re-seeding updates them instead of adding new ones.
+ */
+export function enrich(listings: SampleListing[], initialSeed: number): SampleListing[] {
+  let seed = initialSeed
+  const rand = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296
+  const int = (min: number, max: number) => Math.floor(rand() * (max - min + 1)) + min
+  return listings.map((l) => {
+    const extras = EXTRA_AMENITIES[l.type].filter(() => rand() < 0.45)
+    const hot = l.deal !== 'daily' && rand() < 0.08
+    const other = l.type !== 'land' && rand() < 0.04
+    return {
+      ...l,
+      landArea: l.type === 'house' ? Math.round(l.area * (1.5 + rand() * 3)) : l.type === 'land' ? l.area : undefined,
+      amenities: [...l.amenities, ...extras],
+      tags: hot ? ['hot', ...l.tags] : l.tags,
+      building: other ? 'other' : l.building,
+      // The bathrooms of daily-rent houses: at least two
+      bathrooms: l.deal === 'daily' && l.type === 'house' ? Math.max(2, l.bathrooms) : l.bathrooms,
+      ...(l.type === 'land' ? {} : { floors: l.floors || int(1, 2) }),
+    }
+  })
 }

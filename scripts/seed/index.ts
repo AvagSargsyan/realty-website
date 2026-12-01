@@ -1,6 +1,7 @@
 /**
- * Fills a database with sample content: 12 districts, 3 agents, the 3 sample reviews and 300 published
- * listings with photos (the demo's 30 exactly, plus 270 more from the same generator).
+ * Fills a database with sample content: 21 districts and towns, 3 agents, the 3 sample reviews and 354
+ * published listings with photos (the demo's 30 exactly, 270 more from the same generator, 24 daily
+ * rentals and 30 in the province towns; enrich() adds plot sizes, extra facilities and "hot" labels).
  *
  *   pnpm seed           -> the database in .env.local (your Docker Postgres)
  *   pnpm seed:staging   -> the database and Blob store in .env.staging (see README)
@@ -10,8 +11,8 @@
  */
 import { config as loadEnv } from 'dotenv'
 
-import { AGENTS, DISTRICTS, POOL_ALT, type PhotoPool } from './data'
-import { DEMO, generateListings, type SampleListing } from './generate'
+import { AGENTS, DISTRICTS, POOL_ALT, PROVINCE_TOWNS, type PhotoPool } from './data'
+import { DEMO, enrich, generateListings, type SampleListing } from './generate'
 
 const LOCALES = ['hy', 'en', 'ru'] as const
 type Locale = (typeof LOCALES)[number]
@@ -74,7 +75,31 @@ const MORE = {
     ['rent', 'commercial', 17],
   ],
 } satisfies typeof DEMO
-const listings: SampleListing[] = [...generateListings(DEMO), ...generateListings(EXTRA), ...generateListings(MORE)]
+// PRO Realty's daily rentals (per day)
+const DAILY = {
+  seed: 20261201,
+  startId: 430000,
+  mix: [
+    ['daily', 'apartment', 20],
+    ['daily', 'house', 4],
+  ],
+} satisfies typeof DEMO
+// Houses, apartments and land in the main towns of the other provinces
+const PROVINCES = {
+  seed: 20261202,
+  startId: 432000,
+  places: PROVINCE_TOWNS,
+  mix: [
+    ['sale', 'house', 12],
+    ['sale', 'apartment', 10],
+    ['sale', 'land', 4],
+    ['rent', 'apartment', 4],
+  ],
+} satisfies typeof DEMO
+const listings: SampleListing[] = enrich(
+  [...generateListings(DEMO), ...generateListings(EXTRA), ...generateListings(MORE), ...generateListings(DAILY), ...generateListings(PROVINCES)],
+  20261203,
+)
 
 /** Create or update one document in every locale: `fields(locale)` returns that locale's values. */
 async function upsert<C extends 'districts' | 'agents' | 'properties' | 'reviews'>(
@@ -205,6 +230,7 @@ async function saveListing(i: number, l: SampleListing) {
     priceUsd: l.priceUsd,
     oldPriceUsd: l.oldPriceUsd ?? null,
     area: l.area,
+    landArea: l.landArea ?? null,
     ...(l.type === 'land'
       ? {}
       : {

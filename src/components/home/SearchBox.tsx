@@ -5,6 +5,7 @@ import { useNavigate } from "@/components/providers/navigation-progress"
 import { ChevronDown, Search } from "lucide-react"
 import { localizedHref, useT } from "@/i18n/client"
 import { usePrice } from "@/components/providers/usePrice"
+import { priceUnit } from "@/lib/format"
 import { REGION_NAMES } from "@/lib/regions"
 import { listingsHref, PRICE_STEPS } from "@/lib/search"
 import { cn } from "@/lib/utils"
@@ -57,8 +58,9 @@ export function SearchBox({ className, districts }: { className?: string; distri
       onSubmit={onSubmit}
       className={cn("rounded-lg border border-line bg-background p-4 shadow-[0_24px_60px_-32px_rgba(11,31,39,0.45)] md:p-5", className)}
     >
-      <div role="group" aria-label={t.home.search.deal} className="mb-4 inline-flex rounded-md bg-surface p-1">
-        {(["sale", "rent"] as const).map((d) => (
+      {/* Wraps on narrow phones when the labels are long (Armenian) instead of overflowing */}
+      <div role="group" aria-label={t.home.search.deal} className="mb-4 inline-flex flex-wrap rounded-md bg-surface p-1">
+        {(["sale", "rent", "daily"] as const).map((d) => (
           <button
             key={d}
             type="button"
@@ -106,7 +108,7 @@ export function SearchBox({ className, districts }: { className?: string; distri
             {PRICE_STEPS[deal].map((usd) => (
               <option key={usd} value={usd}>
                 {t.home.search.upTo(price(usd))}
-                {deal === "rent" ? ` ${t.card.perMonth}` : ""}
+                {deal === "sale" ? "" : ` ${priceUnit(deal, t.card)}`}
               </option>
             ))}
           </select>

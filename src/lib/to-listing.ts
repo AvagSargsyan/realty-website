@@ -48,6 +48,7 @@ export function toListing(p: Partial<Property>, maxPhotos = Infinity): Listing {
     rooms: p.rooms ?? 0,
     bedrooms: p.bedrooms ?? 0,
     bathrooms: p.bathrooms ?? 0,
+    landArea: p.landArea || undefined,
     floor: p.floor ?? undefined,
     floors: p.floors || undefined,
     ceiling: p.ceiling || undefined,

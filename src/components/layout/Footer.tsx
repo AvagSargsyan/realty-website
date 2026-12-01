@@ -45,6 +45,8 @@ export function Footer() {
       links: [
         { to: "/listings?deal=sale", label: t.nav.buy },
         { to: "/listings?deal=rent", label: t.nav.rent },
+        { to: "/listings?deal=daily", label: t.nav.daily },
+        { to: "/listings?tag=hot", label: t.nav.top },
         { to: "/listings?deal=sale&type=house", label: t.typePlural.house },
         { to: "/listings?type=commercial", label: t.typePlural.commercial },
       ],

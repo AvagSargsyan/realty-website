@@ -5,9 +5,9 @@ import { ChevronDown } from "lucide-react"
 import { useT } from "@/i18n/client"
 import { usePrice } from "@/components/providers/usePrice"
 import { BUILDINGS, CONDITIONS, ROOMS, TAGS, TYPES, type FacetCounts, type FacetKey, type Filters } from "@/lib/filters"
-import { REGION_NAMES } from "@/lib/regions"
+import { REGION_NAMES, REGIONS } from "@/lib/regions"
 import { cn } from "@/lib/utils"
-import type { ListingDistrict, Region } from "@/types"
+import type { ListingDistrict } from "@/types"
 
 /** `counts` are worked out on the server for the current filters (see the listings page). */
 type Props = { filters: Filters; onChange: (f: Filters) => void; counts: FacetCounts; districts: ListingDistrict[]; className?: string }
@@ -26,10 +26,10 @@ function Group({ title, children, defaultOpen = true }: { title: string; childre
   )
 }
 
-function Check({ label, count, checked, onChange }: { label: string; count: number; checked: boolean; onChange: () => void }) {
+function Check({ label, count, checked, onChange, strong }: { label: string; count: number; checked: boolean; onChange: () => void; strong?: boolean }) {
   const disabled = count === 0 && !checked
   return (
-    <label className={cn("flex cursor-pointer items-center gap-3 py-1.5 text-sm text-ink", disabled && "cursor-default opacity-45")}>
+    <label className={cn("flex cursor-pointer items-center gap-3 py-1.5 text-sm text-ink", strong && "font-semibold", disabled && "cursor-default opacity-45")}>
       <input
         type="checkbox"
         checked={checked}
@@ -50,6 +50,32 @@ type RangeProps = {
   unit: string
   /** display value = stored value × scale (e.g. USD → AMD) */
   scale?: number
+}
+
+/** A text filter (street). Re-mounted when the stored value changes elsewhere; commits on blur or Enter. */
+function TextFilter({ value, onCommit, label, placeholder }: { value?: string; onCommit: (v?: string) => void; label: string; placeholder: string }) {
+  return <TextFilterInput key={value ?? ""} value={value} onCommit={onCommit} label={label} placeholder={placeholder} />
+}
+
+function TextFilterInput({ value, onCommit, label, placeholder }: { value?: string; onCommit: (v?: string) => void; label: string; placeholder: string }) {
+  const id = useId()
+  const [text, setText] = useState(value ?? "")
+  const commit = () => onCommit(text.trim() || undefined)
+  return (
+    <>
+      <label htmlFor={id} className="sr-only">{label}</label>
+      <input
+        id={id}
+        type="search"
+        value={text}
+        placeholder={placeholder}
+        onChange={(e) => setText(e.target.value)}
+        onBlur={commit}
+        onKeyDown={(e) => e.key === "Enter" && commit()}
+        className="h-11 w-full rounded-md border border-line bg-background px-3 text-sm text-ink placeholder:text-muted-ink/70 hover:border-iris/40 focus-visible:border-iris-ink"
+      />
+    </>
+  )
 }
 
 /** Min–max inputs. Re-mounted when the stored values change elsewhere (chips, reset, currency switch). */
@@ -116,16 +142,16 @@ export function FilterPanel({ filters: f, onChange, counts, districts, className
   return (
     <div className={className}>
       <Group title={t.listings.groups.deal}>
-        {/* wraps when a label is long (e.g. Armenian "Վարձակալություն") instead of cutting it off */}
-        <div role="group" aria-label={t.listings.groups.deal} className="flex flex-wrap gap-1 rounded-md bg-surface p-1">
-          {([undefined, "sale", "rent"] as const).map((d) => (
+        {/* 2 × 2: four options of equal width; long labels (Armenian "Վարձակալություն") still fit */}
+        <div role="group" aria-label={t.listings.groups.deal} className="grid grid-cols-2 gap-1 rounded-md bg-surface p-1">
+          {([undefined, "sale", "rent", "daily"] as const).map((d) => (
             <button
               key={d ?? "any"}
               type="button"
               aria-pressed={f.deal === d}
               onClick={() => onChange({ ...f, deal: d })}
               className={cn(
-                "h-9 flex-auto rounded-sm px-3 text-sm font-semibold whitespace-nowrap transition-colors",
+                "h-9 min-w-0 truncate rounded-sm px-2 text-sm font-semibold transition-colors",
                 f.deal === d ? "bg-iris text-white shadow-sm" : "text-ink/75 hover:text-ink",
               )}
             >
@@ -152,8 +178,9 @@ export function FilterPanel({ filters: f, onChange, counts, districts, className
       </Group>
 
       <Group title={t.listings.groups.rooms}>
-        <div role="group" aria-label={t.listings.groups.rooms} className="grid grid-cols-5 gap-1.5">
+        <div role="group" aria-label={t.listings.groups.rooms} className="grid grid-cols-7 gap-1">
           {ROOMS.map((n) => {
+            const last = n === ROOMS[ROOMS.length - 1]
             const on = f.rooms.includes(n)
             return (
               <button
@@ -164,7 +191,7 @@ export function FilterPanel({ filters: f, onChange, counts, districts, className
                 onClick={() => toggle("rooms", n)}
                 className={cn("h-10 rounded-md border text-sm font-semibold transition-colors", on ? "border-iris bg-iris text-white" : "border-line bg-background text-ink hover:border-iris/40")}
               >
-                {n >= 5 ? "5+" : n}
+                {last ? `${n}+` : n}
               </button>
             )
           })}
@@ -172,18 +199,29 @@ export function FilterPanel({ filters: f, onChange, counts, districts, className
       </Group>
 
       <Group title={t.listings.groups.district}>
-        {(Object.keys(REGION_NAMES) as Region[])
-          .filter((region) => districts.some((d) => d.region === region))
-          .map((region) => (
-            <div key={region} className="mb-3 last:mb-0">
-              <p className="mb-1 text-[0.7rem] font-semibold tracking-[0.12em] text-muted-ink uppercase">{REGION_NAMES[region][lang]}</p>
+        {/* Each region (Yerevan, a province) can be picked whole, or by its districts and towns */}
+        {REGIONS.filter((region) => districts.some((d) => d.region === region)).map((region) => (
+          <div key={region} className="mb-3 last:mb-0">
+            <Check
+              label={REGION_NAMES[region][lang]}
+              count={count("region", region)}
+              checked={f.region.includes(region)}
+              onChange={() => toggle("region", region)}
+              strong
+            />
+            <div className="ml-[30px]">
               {districts
                 .filter((d) => d.region === region)
                 .map((d) => (
                   <Check key={d.key} label={d.name} count={count("district", d.key)} checked={f.district.includes(d.key)} onChange={() => toggle("district", d.key)} />
                 ))}
             </div>
-          ))}
+          </div>
+        ))}
+      </Group>
+
+      <Group title={t.listings.groups.street} defaultOpen={Boolean(f.street)}>
+        <TextFilter value={f.street} label={t.listings.groups.street} placeholder={t.listings.streetPlaceholder} onCommit={(street) => onChange({ ...f, street })} />
       </Group>
 
       <Group title={t.listings.groups.area}>
@@ -196,8 +234,16 @@ export function FilterPanel({ filters: f, onChange, counts, districts, className
         ))}
       </Group>
 
+      <Group title={t.listings.groups.landArea} defaultOpen={f.landAreaMin !== undefined || f.landAreaMax !== undefined}>
+        <Range min={f.landAreaMin} max={f.landAreaMax} unit={t.units.sqm} onCommit={(landAreaMin, landAreaMax) => onChange({ ...f, landAreaMin, landAreaMax })} />
+      </Group>
+
       <Group title={t.listings.groups.floor} defaultOpen={false}>
         <Range min={f.floorMin} max={f.floorMax} unit="" onCommit={(floorMin, floorMax) => onChange({ ...f, floorMin, floorMax })} />
+      </Group>
+
+      <Group title={t.listings.groups.floors} defaultOpen={f.floorsMin !== undefined || f.floorsMax !== undefined}>
+        <Range min={f.floorsMin} max={f.floorsMax} unit="" onCommit={(floorsMin, floorsMax) => onChange({ ...f, floorsMin, floorsMax })} />
       </Group>
 
       <Group title={t.listings.groups.condition} defaultOpen={false}>

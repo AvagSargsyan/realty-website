@@ -1,7 +1,8 @@
 /** Sample data copied from the demo (src/data/districts.ts and scripts/generate-listings.mjs). */
+import type { Region } from '../../src/types'
 
 // ---------- Districts (key = URL value, kept from the demo) ----------
-export const DISTRICTS: { key: string; region: 'yerevan' | 'kotayk'; name: { hy: string; en: string; ru: string } }[] = [
+export const DISTRICTS: { key: string; region: Region; name: { hy: string; en: string; ru: string } }[] = [
   { key: 'kentron', region: 'yerevan', name: { hy: 'Կենտրոն', en: 'Kentron', ru: 'Кентрон' } },
   { key: 'arabkir', region: 'yerevan', name: { hy: 'Արաբկիր', en: 'Arabkir', ru: 'Арабкир' } },
   { key: 'ajapnyak', region: 'yerevan', name: { hy: 'Աջափնյակ', en: 'Ajapnyak', ru: 'Ачапняк' } },
@@ -14,7 +15,20 @@ export const DISTRICTS: { key: string; region: 'yerevan' | 'kotayk'; name: { hy:
   { key: 'shengavit', region: 'yerevan', name: { hy: 'Շենգավիթ', en: 'Shengavit', ru: 'Шенгавит' } },
   { key: 'abovyanCity', region: 'kotayk', name: { hy: 'Աբովյան', en: 'Abovyan', ru: 'Абовян' } },
   { key: 'tsaghkadzor', region: 'kotayk', name: { hy: 'Ծաղկաձոր', en: 'Tsaghkadzor', ru: 'Цахкадзор' } },
+  // Main towns of the other provinces (PRO Realty lists property across Armenia)
+  { key: 'ashtarak', region: 'aragatsotn', name: { hy: 'Աշտարակ', en: 'Ashtarak', ru: 'Аштарак' } },
+  { key: 'artashat', region: 'ararat', name: { hy: 'Արտաշատ', en: 'Artashat', ru: 'Арташат' } },
+  { key: 'vagharshapat', region: 'armavir', name: { hy: 'Վաղարշապատ', en: 'Vagharshapat', ru: 'Вагаршапат' } },
+  { key: 'sevan', region: 'gegharkunik', name: { hy: 'Սևան', en: 'Sevan', ru: 'Севан' } },
+  { key: 'vanadzor', region: 'lori', name: { hy: 'Վանաձոր', en: 'Vanadzor', ru: 'Ванадзор' } },
+  { key: 'gyumri', region: 'shirak', name: { hy: 'Գյումրի', en: 'Gyumri', ru: 'Гюмри' } },
+  { key: 'goris', region: 'syunik', name: { hy: 'Գորիս', en: 'Goris', ru: 'Горис' } },
+  { key: 'dilijan', region: 'tavush', name: { hy: 'Դիլիջան', en: 'Dilijan', ru: 'Дилижан' } },
+  { key: 'jermuk', region: 'vayotsDzor', name: { hy: 'Ջերմուկ', en: 'Jermuk', ru: 'Джермук' } },
 ]
+
+/** District keys of the towns outside Yerevan and Kotayk, used by the regional batch in index.ts */
+export const PROVINCE_TOWNS = ['ashtarak', 'artashat', 'vagharshapat', 'sevan', 'vanadzor', 'gyumri', 'goris', 'dilijan', 'jermuk']
 
 // ---------- Sample agents (placeholders, clearly fictional) ----------
 export const AGENTS = [
@@ -62,4 +76,13 @@ export const LOCATIONS: [string, string, (string | number)[][], number][] = [
   ['shengavit', 'yerevan', [['Բագրատունյաց պողոտա', 'Bagratunyats avenue', 'проспект Багратуняц', 40.157, 44.49]], 0.8],
   ['abovyanCity', 'kotayk', [['Հանրապետության փողոց', 'Hanrapetutyan street', 'улица Анрапетутян', 40.274, 44.626]], 0.6],
   ['tsaghkadzor', 'kotayk', [['Օրբելի եղբայրների փողոց', 'Orbeli Brothers street', 'улица братьев Орбели', 40.532, 44.72]], 0.9],
+  ['ashtarak', 'aragatsotn', [['Մեսրոպ Մաշտոցի փողոց', 'Mesrop Mashtots street', 'улица Месропа Маштоца', 40.299, 44.362]], 0.55],
+  ['artashat', 'ararat', [['Օգոստոսի 23 փողոց', '23 August street', 'улица 23 Августа', 39.954, 44.55]], 0.45],
+  ['vagharshapat', 'armavir', [['Մաշտոցի փողոց', 'Mashtots street', 'улица Маштоца', 40.165, 44.293]], 0.55],
+  ['sevan', 'gegharkunik', [['Նաիրյան փողոց', 'Nairyan street', 'улица Наирян', 40.548, 44.948]], 0.6],
+  ['vanadzor', 'lori', [['Տիգրան Մեծի պողոտա', 'Tigran Mets avenue', 'проспект Тиграна Меца', 40.809, 44.488]], 0.45],
+  ['gyumri', 'shirak', [['Վարդանանց փողոց', 'Vardanants street', 'улица Вардананц', 40.785, 43.841]], 0.5],
+  ['goris', 'syunik', [['Մաշտոցի փողոց', 'Mashtots street', 'улица Маштоца', 39.508, 46.339]], 0.4],
+  ['dilijan', 'tavush', [['Մյասնիկյան փողոց', 'Myasnikyan street', 'улица Мясникяна', 40.741, 44.863]], 0.85],
+  ['jermuk', 'vayotsDzor', [['Շահումյան փողոց', 'Shahumyan street', 'улица Шаумяна', 39.842, 45.671]], 0.6],
 ]

@@ -1,4 +1,9 @@
-import type { Currency, Lang } from "@/types"
+import type { Currency, Deal, Lang } from "@/types"
+
+/** "/ month" for rent, "/ day" for daily rent, nothing for sale (labels from the dictionary's `card`). */
+export function priceUnit(deal: Deal, card: { perMonth: string; perDay: string }) {
+  return deal === "rent" ? card.perMonth : deal === "daily" ? card.perDay : ""
+}
 
 /** 1 USD = X, from Site settings. */
 export type Rates = Record<Currency, number>

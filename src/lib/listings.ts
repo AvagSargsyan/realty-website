@@ -8,7 +8,7 @@ import { cache } from 'react'
 import type { DistrictNames, IndexRow } from '@/lib/filters'
 import type { ListingQuery } from '@/lib/search'
 import { toDistrict, toListing } from '@/lib/to-listing'
-import type { Lang, Listing, ListingDistrict } from '@/types'
+import type { Lang, Listing, ListingDistrict, Region } from '@/types'
 
 /**
  * Listings for the public pages, read with the Payload Local API (a direct database query in the
@@ -105,41 +105,43 @@ export const getListingIndex = unstable_cache(
         overrideAccess: false,
         select: {
           code: true, deal: true, type: true, district: true, rooms: true, priceUsd: true, area: true,
-          floor: true, condition: true, building: true, tags: true, updatedAt: true, title: true, street: true,
+          landArea: true, floor: true, floors: true, condition: true, building: true, tags: true, updatedAt: true,
+          title: true, street: true,
         },
       }),
       payload.find({ collection: 'districts', locale: 'all', depth: 0, limit: 0, pagination: false }),
     ])
 
     const districts: DistrictNames = {}
-    const keyById = new Map<number, string>()
+    const byId = new Map<number, { key: string; region: Region }>()
     for (const d of dists.docs) {
       const name = d.name as unknown as AllLocales<string>
       const names = name && typeof name === 'object' ? name : { hy: name, en: name, ru: name }
       districts[d.key] = { hy: names.hy ?? '', en: names.en ?? '', ru: names.ru ?? '' }
-      keyById.set(d.id, d.key)
+      byId.set(d.id, { key: d.key, region: (d.region ?? 'yerevan') as Region })
     }
 
     const rows: IndexRow[] = props.docs.map((p) => {
-      const district = keyById.get(p.district as number) ?? ''
+      const { key: district, region } = byId.get(p.district as number) ?? { key: '', region: 'yerevan' as Region }
+      const street = allText(p.street as unknown as AllLocales<string>).toLocaleLowerCase()
       return {
         id: p.code ?? p.id,
         deal: p.deal,
         type: p.type,
+        region,
         district,
         rooms: p.rooms ?? 0,
         priceUsd: p.priceUsd,
         area: p.area,
+        landArea: p.landArea ?? 0,
         floor: p.floor ?? 0,
+        floors: p.floors ?? 0,
         condition: p.condition ?? undefined,
         building: p.building ?? undefined,
         tags: (p.tags ?? []) as IndexRow['tags'],
         updatedAt: p.updatedAt,
-        text: [
-          allText(p.title as unknown as AllLocales<string>),
-          allText(p.street as unknown as AllLocales<string>),
-          ...Object.values(districts[district] ?? {}),
-        ]
+        street,
+        text: [allText(p.title as unknown as AllLocales<string>), street, ...Object.values(districts[district] ?? {})]
           .join(' ')
           .toLocaleLowerCase(),
       }

@@ -19,14 +19,16 @@ const L = {
 }
 
 /** Where a row of listings comes from. Everything except "manual" is a live query. */
-export const ROW_SOURCES = ['exclusive', 'new', 'rent', 'sale', 'penthouse', 'newConstruction', 'manual'] as const
+export const ROW_SOURCES = ['hot', 'exclusive', 'new', 'rent', 'sale', 'daily', 'penthouse', 'newConstruction', 'manual'] as const
 export type RowSource = (typeof ROW_SOURCES)[number]
 
 const sourceOptions = [
+  { value: 'hot', label: fromDict((d) => d.nav.top) },
   { value: 'exclusive', label: fromDict((d) => d.tag.exclusive) },
   { value: 'new', label: fromDict((d) => d.tag.new) },
   { value: 'rent', label: fromDict((d) => d.deal.rent) },
   { value: 'sale', label: fromDict((d) => d.deal.sale) },
+  { value: 'daily', label: fromDict((d) => d.deal.daily) },
   { value: 'penthouse', label: fromDict((d) => d.tag.penthouse) },
   { value: 'newConstruction', label: fromDict((d) => d.tag.newConstruction) },
   { value: 'manual', label: label('Picked by hand', 'Ընտրված ձեռքով', 'Выбранные вручную') },

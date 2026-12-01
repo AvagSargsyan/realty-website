@@ -14,7 +14,8 @@ import { cn } from "@/lib/utils"
 import type { Deal, ListingDistrict, PropertyType, Region } from "@/types"
 
 type Values = {
-  deal: Deal
+  /** Owners offer a property for sale or long-term rent; daily rent is arranged with the agent */
+  deal: Exclude<Deal, "daily">
   type: PropertyType
   district: string
   address: string

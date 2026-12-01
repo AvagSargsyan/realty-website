@@ -151,15 +151,15 @@ export interface Property {
    * Made from the title if empty
    */
   slug?: string | null;
-  deal: 'sale' | 'rent';
+  deal: 'sale' | 'rent' | 'daily';
   type: 'apartment' | 'house' | 'commercial' | 'land';
-  tags?: ('exclusive' | 'new' | 'newConstruction' | 'penthouse')[] | null;
+  tags?: ('hot' | 'exclusive' | 'new' | 'newConstruction' | 'penthouse')[] | null;
   title: string;
   district: number | District;
   street?: string | null;
   description?: string | null;
   /**
-   * For rentals: per month. AMD and RUB are calculated from the rates in Site settings.
+   * Rent: per month. Daily rent: per day. AMD, RUB and EUR are calculated from the rates in Site settings.
    */
   priceUsd: number;
   /**
@@ -170,10 +170,14 @@ export interface Property {
   rooms?: number | null;
   bedrooms?: number | null;
   bathrooms?: number | null;
+  /**
+   * Plot size, m² (houses and land)
+   */
+  landArea?: number | null;
   floor?: number | null;
   floors?: number | null;
   ceiling?: number | null;
-  building?: ('stone' | 'panel' | 'monolith') | null;
+  building?: ('stone' | 'panel' | 'monolith' | 'other') | null;
   condition?: ('renovated' | 'average' | 'zero') | null;
   amenities?:
     | (
@@ -192,6 +196,16 @@ export interface Property {
         | 'garden'
         | 'pool'
         | 'fireplace'
+        | 'permanentWater'
+        | 'drinkingWater'
+        | 'electricity'
+        | 'alarm'
+        | 'ironDoor'
+        | 'euroWindows'
+        | 'sunnySide'
+        | 'closeToRoad'
+        | 'playground'
+        | 'park'
       )[]
     | null;
   /**
@@ -326,7 +340,18 @@ export interface User {
 export interface District {
   id: number;
   name: string;
-  region: 'yerevan' | 'kotayk';
+  region:
+    | 'yerevan'
+    | 'aragatsotn'
+    | 'ararat'
+    | 'armavir'
+    | 'gegharkunik'
+    | 'kotayk'
+    | 'lori'
+    | 'shirak'
+    | 'syunik'
+    | 'tavush'
+    | 'vayotsDzor';
   /**
    * Latin letters, e.g. kentron. Used in links; avoid changing it.
    */
@@ -501,6 +526,7 @@ export interface PropertiesSelect<T extends boolean = true> {
   rooms?: T;
   bedrooms?: T;
   bathrooms?: T;
+  landArea?: T;
   floor?: T;
   floors?: T;
   ceiling?: T;
@@ -729,7 +755,7 @@ export interface HomePage {
     /**
      * Newest first. "Picked by hand" shows the listings below in their order.
      */
-    source: 'exclusive' | 'new' | 'rent' | 'sale' | 'penthouse' | 'newConstruction' | 'manual';
+    source: 'hot' | 'exclusive' | 'new' | 'rent' | 'sale' | 'daily' | 'penthouse' | 'newConstruction' | 'manual';
     picks?: (number | Property)[] | null;
   };
   row1: {
@@ -737,7 +763,7 @@ export interface HomePage {
     /**
      * Newest first. "Picked by hand" shows the listings below in their order.
      */
-    source: 'exclusive' | 'new' | 'rent' | 'sale' | 'penthouse' | 'newConstruction' | 'manual';
+    source: 'hot' | 'exclusive' | 'new' | 'rent' | 'sale' | 'daily' | 'penthouse' | 'newConstruction' | 'manual';
     picks?: (number | Property)[] | null;
   };
   row2: {
@@ -745,7 +771,7 @@ export interface HomePage {
     /**
      * Newest first. "Picked by hand" shows the listings below in their order.
      */
-    source: 'exclusive' | 'new' | 'rent' | 'sale' | 'penthouse' | 'newConstruction' | 'manual';
+    source: 'hot' | 'exclusive' | 'new' | 'rent' | 'sale' | 'daily' | 'penthouse' | 'newConstruction' | 'manual';
     picks?: (number | Property)[] | null;
   };
   services?: {

@@ -66,9 +66,13 @@ export function listingJsonLd(locale: Lang, l: Listing) {
       '@type': 'Offer',
       price: l.priceUsd,
       priceCurrency: 'USD',
-      ...(l.deal === 'rent'
-        ? { businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut', priceSpecification: { '@type': 'UnitPriceSpecification', price: l.priceUsd, priceCurrency: 'USD', unitCode: 'MON' } }
-        : { businessFunction: 'http://purl.org/goodrelations/v1#Sell' }),
+      // UN/CEFACT unit codes: MON = month, DAY = day
+      ...(l.deal === 'sale'
+        ? { businessFunction: 'http://purl.org/goodrelations/v1#Sell' }
+        : {
+            businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut',
+            priceSpecification: { '@type': 'UnitPriceSpecification', price: l.priceUsd, priceCurrency: 'USD', unitCode: l.deal === 'daily' ? 'DAY' : 'MON' },
+          }),
       availability: l.status === 'published' ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut',
       seller: { '@id': AGENCY_ID },
     },

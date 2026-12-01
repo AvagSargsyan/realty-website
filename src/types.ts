@@ -4,13 +4,17 @@ export const CURRENCY_CODES: Currency[] = ["USD", "AMD", "RUB", "EUR"]
 export type Theme = "light" | "dark" | "system"
 export type Localized = Record<Lang, string>
 
-export type Deal = "sale" | "rent"
+/** "daily" = short-term rent, priced per day */
+export type Deal = "sale" | "rent" | "daily"
 export type PropertyType = "apartment" | "house" | "commercial" | "land"
-export type Tag = "exclusive" | "new" | "newConstruction" | "penthouse"
-export type Building = "stone" | "panel" | "monolith"
+export type Tag = "hot" | "exclusive" | "new" | "newConstruction" | "penthouse"
+export type Building = "stone" | "panel" | "monolith" | "other"
 export type Condition = "renovated" | "average" | "zero"
 
-export type Region = "yerevan" | "kotayk"
+/** Yerevan and the ten provinces (marzer) of Armenia */
+export type Region =
+  | "yerevan" | "aragatsotn" | "ararat" | "armavir" | "gegharkunik" | "kotayk"
+  | "lori" | "shirak" | "syunik" | "tavush" | "vayotsDzor"
 
 /** One photo in the fixed Payload sizes (URLs on the Blob CDN, or /api/media locally). */
 export type Photo = {
@@ -47,6 +51,8 @@ export type Listing = {
   rooms: number
   bedrooms: number
   bathrooms: number
+  /** Plot size in m² (houses and land); undefined when not set */
+  landArea?: number
   /** Left empty in the admin = undefined, so the page can show "—" instead of 0 */
   floor?: number
   floors?: number

@@ -21,6 +21,7 @@ import {
   type View,
 } from "@/lib/filters"
 import { formatNumber } from "@/lib/format"
+import { REGION_NAMES } from "@/lib/regions"
 import { cn } from "@/lib/utils"
 import type { Listing, ListingDistrict } from "@/types"
 
@@ -37,14 +38,24 @@ function useChips(f: Filters, districts: ListingDistrict[]): Chip[] {
   if (f.text) chips.push({ key: "text", label: `“${f.text}”`, remove: (x) => ({ ...x, text: undefined }) })
   if (f.deal) chips.push({ key: "deal", label: t.deal[f.deal], remove: (x) => ({ ...x, deal: undefined }) })
   f.type.forEach((v) => chips.push({ key: `type-${v}`, label: t.typePlural[v], remove: (x) => ({ ...x, type: x.type.filter((y) => y !== v) }) }))
+  f.region.forEach((v) => chips.push({ key: `reg-${v}`, label: REGION_NAMES[v][lang], remove: (x) => ({ ...x, region: x.region.filter((y) => y !== v) }) }))
   f.district.forEach((v) => chips.push({ key: `d-${v}`, label: districtName(v), remove: (x) => ({ ...x, district: x.district.filter((y) => y !== v) }) }))
+  if (f.street) chips.push({ key: "street", label: `${t.listings.groups.street}: ${f.street}`, remove: (x) => ({ ...x, street: undefined }) })
   f.rooms.forEach((v) => chips.push({ key: `r-${v}`, label: t.listings.roomsChip(v), remove: (x) => ({ ...x, rooms: x.rooms.filter((y) => y !== v) }) }))
   if (f.priceMin !== undefined || f.priceMax !== undefined)
     chips.push({ key: "price", label: range(f.priceMin, f.priceMax, price), remove: (x) => ({ ...x, priceMin: undefined, priceMax: undefined }) })
   if (f.areaMin !== undefined || f.areaMax !== undefined)
     chips.push({ key: "area", label: range(f.areaMin, f.areaMax, (n) => `${formatNumber(n, lang)} ${t.units.sqm}`), remove: (x) => ({ ...x, areaMin: undefined, areaMax: undefined }) })
+  if (f.landAreaMin !== undefined || f.landAreaMax !== undefined)
+    chips.push({
+      key: "landArea",
+      label: `${t.listings.groups.landArea} ${range(f.landAreaMin, f.landAreaMax, (n) => `${formatNumber(n, lang)} ${t.units.sqm}`)}`,
+      remove: (x) => ({ ...x, landAreaMin: undefined, landAreaMax: undefined }),
+    })
   if (f.floorMin !== undefined || f.floorMax !== undefined)
     chips.push({ key: "floor", label: `${t.listings.floorChip} ${range(f.floorMin, f.floorMax, String)}`, remove: (x) => ({ ...x, floorMin: undefined, floorMax: undefined }) })
+  if (f.floorsMin !== undefined || f.floorsMax !== undefined)
+    chips.push({ key: "floors", label: `${t.listings.floorsChip} ${range(f.floorsMin, f.floorsMax, String)}`, remove: (x) => ({ ...x, floorsMin: undefined, floorsMax: undefined }) })
   f.tag.forEach((v) => chips.push({ key: `t-${v}`, label: t.tag[v], remove: (x) => ({ ...x, tag: x.tag.filter((y) => y !== v) }) }))
   f.condition.forEach((v) => chips.push({ key: `c-${v}`, label: t.condition[v], remove: (x) => ({ ...x, condition: x.condition.filter((y) => y !== v) }) }))
   f.building.forEach((v) => chips.push({ key: `b-${v}`, label: t.building[v], remove: (x) => ({ ...x, building: x.building.filter((y) => y !== v) }) }))

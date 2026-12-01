@@ -5,14 +5,17 @@ import { fromDict, label, options } from './shared/labels'
 import { slugify } from './shared/slug'
 import { revalidateSite } from '../lib/revalidate'
 
-export const DEALS = ['sale', 'rent'] as const
+export const DEALS = ['sale', 'rent', 'daily'] as const
 export const TYPES = ['apartment', 'house', 'commercial', 'land'] as const
-export const TAGS = ['exclusive', 'new', 'newConstruction', 'penthouse'] as const
-export const BUILDINGS = ['stone', 'panel', 'monolith'] as const
+export const TAGS = ['hot', 'exclusive', 'new', 'newConstruction', 'penthouse'] as const
+export const BUILDINGS = ['stone', 'panel', 'monolith', 'other'] as const
 export const CONDITIONS = ['renovated', 'average', 'zero'] as const
+/** Utilities, furnishing, building and outdoor features; grouped for display in PropertyView (AMENITY_GROUPS). */
 export const AMENITIES = [
   'heating', 'gas', 'hotWater', 'aircon', 'furniture', 'appliances', 'balcony', 'elevator',
   'parking', 'internet', 'security', 'view', 'garden', 'pool', 'fireplace',
+  'permanentWater', 'drinkingWater', 'electricity', 'alarm', 'ironDoor', 'euroWindows',
+  'sunnySide', 'closeToRoad', 'playground', 'park',
 ] as const
 export const STATUSES = ['draft', 'published', 'sold', 'rented', 'archived'] as const
 /** Statuses visitors can see. Sold and rented pages stay online with a badge (hidden from search later). */
@@ -244,9 +247,9 @@ export const Properties: CollectionConfig = {
                   label: label('Price, USD', 'Գին, USD', 'Цена, USD'),
                   admin: {
                     description: label(
-                      'For rentals: per month. AMD and RUB are calculated from the rates in Site settings.',
-                      'Վարձակալության դեպքում՝ ամսական։ AMD և RUB գները հաշվվում են Կայքի կարգավորումների փոխարժեքներով։',
-                      'Для аренды: в месяц. Цены в AMD и RUB считаются по курсам из настроек сайта.',
+                      'Rent: per month. Daily rent: per day. AMD, RUB and EUR are calculated from the rates in Site settings.',
+                      'Վարձակալություն՝ ամսական։ Օրավարձ՝ օրական։ AMD, RUB և EUR գները հաշվվում են Կայքի կարգավորումների փոխարժեքներով։',
+                      'Аренда: в месяц. Посуточно: в сутки. Цены в AMD, RUB и EUR считаются по курсам из настроек сайта.',
                     ),
                   },
                 },
@@ -280,6 +283,17 @@ export const Properties: CollectionConfig = {
                 { name: 'bedrooms', type: 'number', min: 0, label: fromDict((d) => d.property.facts.bedrooms), admin: { condition: notLand } },
                 { name: 'bathrooms', type: 'number', min: 0, label: fromDict((d) => d.property.facts.bathrooms), admin: { condition: notLand } },
               ],
+            },
+            {
+              name: 'landArea',
+              type: 'number',
+              min: 1,
+              index: true,
+              label: fromDict((d) => d.property.facts.landArea),
+              admin: {
+                description: label('Plot size, m² (houses and land)', 'Հողամասի մակերես, մ² (առանձնատներ և հողամասեր)', 'Площадь участка, м² (дома и участки)'),
+                condition: (data) => data?.type === 'house' || data?.type === 'land',
+              },
             },
             {
               type: 'row',

@@ -1,8 +1,9 @@
 "use client"
 
 import {
-  AirVent, ArrowDownRight, ArrowUpDown, Bath, BedDouble, Building2, ChevronRight, DoorOpen, Droplets, Fence, Flame, Hammer, Heart, Heater,
-  Layers, MapPin, MessageCircle, Mountain, MoveVertical, Phone, Refrigerator, Ruler, Send, Share2, ShieldCheck, Sofa, SquareParking, Trees, Waves, Wifi,
+  AirVent, AppWindow, ArrowDownRight, ArrowUpDown, Baby, Bath, BedDouble, Building2, ChevronRight, DoorClosed, DoorOpen, Droplets, Fence, Flame,
+  GlassWater, Hammer, Heart, Heater, Layers, LandPlot, MapPin, MessageCircle, Mountain, MoveVertical, Phone, Refrigerator, Route, Ruler, Send,
+  Share2, ShieldCheck, Siren, Sofa, SquareParking, Sun, TreePine, Trees, Waves, Wifi, Zap,
   type LucideIcon,
 } from "lucide-react"
 import { Link, useT } from "@/i18n/client"
@@ -14,7 +15,7 @@ import { CategoryRow } from "@/components/home/ListingRails"
 import { Gallery } from "@/components/property/Gallery"
 import { RequestDialog } from "@/components/property/RequestDialog"
 import { useToast } from "@/components/ui/toast"
-import { formatNumber } from "@/lib/format"
+import { formatNumber, priceUnit } from "@/lib/format"
 import { REGION_NAMES } from "@/lib/regions"
 import { listingsHref } from "@/lib/search"
 import { cn } from "@/lib/utils"
@@ -23,12 +24,15 @@ import type { Lang, Listing } from "@/types"
 const AMENITY_ICONS: Record<string, LucideIcon> = {
   heating: Heater, gas: Flame, hotWater: Droplets, aircon: AirVent, furniture: Sofa, appliances: Refrigerator, balcony: Fence,
   elevator: ArrowUpDown, parking: SquareParking, internet: Wifi, security: ShieldCheck, view: Mountain, garden: Trees, pool: Waves, fireplace: Flame,
+  permanentWater: Droplets, drinkingWater: GlassWater, electricity: Zap, alarm: Siren, ironDoor: DoorClosed, euroWindows: AppWindow,
+  sunnySide: Sun, closeToRoad: Route, playground: Baby, park: TreePine,
 }
+/** Every option in AMENITIES (collections/Properties.ts) belongs to one group. */
 const AMENITY_GROUPS = {
-  comfort: ["heating", "gas", "hotWater", "aircon", "internet", "fireplace"],
+  comfort: ["heating", "gas", "hotWater", "permanentWater", "drinkingWater", "electricity", "aircon", "internet", "fireplace"],
   furnishing: ["furniture", "appliances"],
-  building: ["elevator", "parking", "security", "balcony"],
-  outdoor: ["view", "garden", "pool"],
+  building: ["elevator", "parking", "security", "alarm", "ironDoor", "euroWindows", "balcony"],
+  outdoor: ["view", "sunnySide", "garden", "pool", "playground", "park", "closeToRoad"],
 } as const
 const DATE_LOCALE: Record<Lang, string> = { hy: "hy-AM", en: "en-GB", ru: "ru-RU" }
 
@@ -45,7 +49,7 @@ export function PropertyView({ listing: l, similar, similarTotal }: { listing: L
   const title = l.title
 
   const saved = isFavorite(l.id)
-  const isRent = l.deal === "rent"
+  const unit = priceUnit(l.deal, t.card)
   const updated = new Intl.DateTimeFormat(DATE_LOCALE[lang], { dateStyle: "long" }).format(new Date(l.updatedAt))
   const whatsapp = `${settings.whatsappHref}?text=${encodeURIComponent(t.property.whatsappText(title, l.id))}`
 
@@ -64,6 +68,7 @@ export function PropertyView({ listing: l, similar, similarTotal }: { listing: L
 
   const facts: { icon: LucideIcon; label: string; value: string }[] = [
     { icon: Ruler, label: t.property.facts.area, value: `${formatNumber(l.area, lang)} ${t.units.sqm}` },
+    ...(l.type === "house" && l.landArea ? [{ icon: LandPlot, label: t.property.facts.landArea, value: `${formatNumber(l.landArea, lang)} ${t.units.sqm}` }] : []),
     ...(l.rooms > 0 ? [{ icon: DoorOpen, label: t.property.facts.rooms, value: String(l.rooms) }] : []),
     ...(l.bedrooms > 0 ? [{ icon: BedDouble, label: t.property.facts.bedrooms, value: String(l.bedrooms) }] : []),
     ...(l.bathrooms > 0 ? [{ icon: Bath, label: t.property.facts.bathrooms, value: String(l.bathrooms) }] : []),
@@ -184,10 +189,10 @@ export function PropertyView({ listing: l, similar, similarTotal }: { listing: L
               <p className="text-xs font-semibold tracking-[0.18em] text-iris-ink uppercase">{t.deal[l.deal]}</p>
               <p className="mt-2 flex items-baseline gap-2">
                 <span className="font-heading text-4xl font-extrabold tracking-tight text-ink">{price(l.priceUsd)}</span>
-                {isRent && <span className="text-muted-ink">{t.card.perMonth}</span>}
+                {unit && <span className="text-muted-ink">{unit}</span>}
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                {!isRent && l.area > 0 && <span className="text-muted-ink">{t.property.perSqm(perSqm(l.priceUsd, l.area))}</span>}
+                {l.deal === "sale" && l.area > 0 && <span className="text-muted-ink">{t.property.perSqm(perSqm(l.priceUsd, l.area))}</span>}
                 {l.oldPriceUsd && (
                   <span className="inline-flex items-center gap-1 text-positive">
                     <ArrowDownRight className="size-4" aria-hidden="true" />
@@ -246,7 +251,7 @@ export function PropertyView({ listing: l, similar, similarTotal }: { listing: L
           <div className="min-w-0 flex-1">
             <p className="truncate font-heading text-lg leading-tight font-extrabold text-ink">
               {price(l.priceUsd)}
-              {isRent && <span className="ml-1 text-sm font-medium text-muted-ink">{t.card.perMonth}</span>}
+              {unit && <span className="ml-1 text-sm font-medium text-muted-ink">{unit}</span>}
             </p>
           </div>
           <a href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label={t.property.whatsapp} className="btn h-11 border border-line px-3.5 text-ink">

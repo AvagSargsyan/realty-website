@@ -2,9 +2,8 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone, isAdmin, isEditor } from './shared/access'
 import { fromDict, label } from './shared/labels'
+import { REGION_NAMES, REGIONS } from '../lib/regions'
 import { revalidateSite } from '../lib/revalidate'
-
-export const REGIONS = ['yerevan', 'kotayk'] as const
 
 /** Districts and towns. `key` is the value used in listing URLs (?district=kentron), kept from the demo. */
 export const Districts: CollectionConfig = {
@@ -38,10 +37,7 @@ export const Districts: CollectionConfig = {
           required: true,
           defaultValue: 'yerevan',
           label: label('Region', 'Մարզ', 'Регион'),
-          options: [
-            { value: 'yerevan', label: label('Yerevan', 'Երևան', 'Ереван') },
-            { value: 'kotayk', label: label('Kotayk', 'Կոտայք', 'Котайк') },
-          ],
+          options: REGIONS.map((r) => ({ value: r, label: label(REGION_NAMES[r].en, REGION_NAMES[r].hy, REGION_NAMES[r].ru) })),
         },
         {
           name: 'key',

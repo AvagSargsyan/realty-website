@@ -3,11 +3,11 @@
 import { useCallback, useEffect, useState } from "react"
 import useEmblaCarousel from "embla-carousel-react"
 import { motion } from "motion/react"
-import { ArrowDownRight, BedDouble, Building2, ChevronLeft, ChevronRight, Heart, MapPin, Ruler } from "lucide-react"
+import { ArrowDownRight, BedDouble, Building2, ChevronLeft, ChevronRight, Heart, MapPin, Ruler, Trees } from "lucide-react"
 import { Link, useT } from "@/i18n/client"
 import { useFavorites } from "@/components/providers/preferences"
 import { usePrice } from "@/components/providers/usePrice"
-import { formatNumber } from "@/lib/format"
+import { formatNumber, priceUnit } from "@/lib/format"
 import { REGION_NAMES } from "@/lib/regions"
 import { propertyHref } from "@/lib/search"
 import { cn } from "@/lib/utils"
@@ -18,6 +18,7 @@ const MAX_CARD_PHOTOS = 5
 export function TagBadge({ tag, className }: { tag: Tag; className?: string }) {
   const { t } = useT()
   const styles: Record<Tag, { box: string; dot: string }> = {
+    hot: { box: "bg-brand text-white", dot: "bg-white" },
     exclusive: { box: "bg-night text-white", dot: "bg-brand-bright" },
     new: { box: "bg-white text-night", dot: "bg-iris" },
     newConstruction: { box: "bg-white text-night", dot: "bg-muted-ink" },
@@ -160,18 +161,19 @@ function CardPhotos({ listing, href, title, priority }: { listing: Listing; href
 /** `priority`: the card is likely visible when the page opens (first cards of the listings page). */
 export function ListingCard({ listing, className, priority }: { listing: Listing; className?: string; priority?: boolean }) {
   const { t, lang } = useT()
-  const { price } = usePrice()
+  const { price, perSqm } = usePrice()
   const href = propertyHref(listing)
   const title = listing.title
   const location = `${listing.district.name}, ${REGION_NAMES[listing.district.region][lang]}`
-  const isRent = listing.deal === "rent"
+  const unit = priceUnit(listing.deal, t.card)
 
   const facts = [
     listing.rooms > 0 && { icon: BedDouble, label: t.card.rooms(listing.rooms) },
     { icon: Ruler, label: `${formatNumber(listing.area, lang)} ${t.units.sqm}` },
     listing.type === "apartment" && listing.floor !== undefined && { icon: Building2, label: t.card.floor(listing.floor, listing.floors) },
     listing.type === "house" && listing.floors && { icon: Building2, label: t.card.floors(listing.floors) },
-  ].filter(Boolean) as { icon: typeof Ruler; label: string }[]
+    listing.type === "house" && listing.landArea && { icon: Trees, label: `${formatNumber(listing.landArea, lang)} ${t.units.sqm}`, title: t.property.facts.landArea },
+  ].filter(Boolean) as { icon: typeof Ruler; label: string; title?: string }[]
 
   return (
     <article className={cn("group relative flex flex-col", className)}>
@@ -198,8 +200,9 @@ export function ListingCard({ listing, className, priority }: { listing: Listing
 
         <ul className="mt-3 mb-4 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-ink/80">
           {facts.map((f) => (
-            <li key={f.label} className="inline-flex items-center gap-1.5">
+            <li key={f.label} className="inline-flex items-center gap-1.5" title={f.title}>
               <f.icon className="size-4 text-muted-ink" aria-hidden="true" />
+              {f.title && <span className="sr-only">{f.title}:</span>}
               {f.label}
             </li>
           ))}
@@ -208,14 +211,23 @@ export function ListingCard({ listing, className, priority }: { listing: Listing
         <div className="mt-auto flex items-end justify-between gap-3 border-t border-line pt-3.5">
           <p className="flex items-baseline gap-1.5">
             <span className="font-heading text-lg font-extrabold tracking-tight text-ink">{price(listing.priceUsd)}</span>
-            {isRent && <span className="text-sm text-muted-ink">{t.card.perMonth}</span>}
+            {unit && <span className="text-sm text-muted-ink">{unit}</span>}
           </p>
-          {listing.oldPriceUsd && (
+          {listing.oldPriceUsd ? (
             <p className="flex items-center gap-1 text-sm text-positive" title={t.card.priceDropped}>
               <ArrowDownRight className="size-4" aria-hidden="true" />
               <s className="text-muted-ink">{price(listing.oldPriceUsd)}</s>
               <span className="sr-only">{t.card.priceDropped}</span>
             </p>
+          ) : (
+            // Price per m² for sales (where it helps compare); the price-drop note takes this place when shown
+            listing.deal === "sale" &&
+            listing.area > 0 && (
+              <p className="text-xs text-muted-ink tabular-nums" title={t.property.facts.pricePerSqm}>
+                <span className="sr-only">{t.property.facts.pricePerSqm}: </span>
+                {perSqm(listing.priceUsd, listing.area)}/{t.units.sqm}
+              </p>
+            )
           )}
         </div>
       </div>

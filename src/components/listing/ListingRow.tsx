@@ -3,7 +3,7 @@
 import { ArrowDownRight, BedDouble, Building2, MapPin, Ruler } from "lucide-react"
 import { Link, useT } from "@/i18n/client"
 import { usePrice } from "@/components/providers/usePrice"
-import { formatNumber } from "@/lib/format"
+import { formatNumber, priceUnit } from "@/lib/format"
 import { REGION_NAMES } from "@/lib/regions"
 import { propertyHref } from "@/lib/search"
 import { cn } from "@/lib/utils"
@@ -74,7 +74,7 @@ export function ListingRow({ listing, className }: { listing: Listing; className
         <div className="mt-auto flex items-end justify-between gap-3 pt-4">
           <p className="flex items-baseline gap-1.5">
             <span className="font-heading text-xl font-extrabold tracking-tight text-ink">{price(listing.priceUsd)}</span>
-            {listing.deal === "rent" && <span className="text-sm text-muted-ink">{t.card.perMonth}</span>}
+            {listing.deal !== "sale" && <span className="text-sm text-muted-ink">{priceUnit(listing.deal, t.card)}</span>}
           </p>
           {listing.oldPriceUsd && (
             <p className="flex items-center gap-1 text-sm text-positive" title={t.card.priceDropped}>

@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og'
 
 import { isLocale } from '@/i18n/config'
 import { DICTS } from '@/i18n/dictionaries'
-import { formatNumber, formatPrice } from '@/lib/format'
+import { formatNumber, formatPrice, priceUnit } from '@/lib/format'
 import { getPropertyByCode } from '@/lib/listings'
 
 import { COLORS, LogoMark, OG_FONTS, OG_HEADERS, OG_SIZE } from '../../../shared'
@@ -34,7 +34,7 @@ export async function GET(req: Request, { params }: RouteContext<'/og/[locale]/p
   const t = DICTS[locale]
   const photo = await coverDataUrl(l.photos[0]?.og ?? l.photos[0]?.card, new URL(req.url).origin)
   // Only USD here: the image is shared once, while visitors choose their currency on the site
-  const price = `${formatPrice(l.priceUsd, 'USD', locale, { USD: 1, AMD: 1, RUB: 1, EUR: 1 })}${l.deal === 'rent' ? ` ${t.card.perMonth}` : ''}`
+  const price = `${formatPrice(l.priceUsd, 'USD', locale, { USD: 1, AMD: 1, RUB: 1, EUR: 1 })}${l.deal === 'sale' ? '' : ` ${priceUnit(l.deal, t.card)}`}`
   const facts = [t.type[l.type], `${formatNumber(l.area, locale)} ${t.units.sqm}`, ...(l.rooms > 0 ? [t.card.rooms(l.rooms)] : []), l.district.name]
 
   return new ImageResponse(

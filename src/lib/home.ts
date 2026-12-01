@@ -31,6 +31,8 @@ export type HomeContent = {
 }
 
 const QUERIES: Record<Exclude<RowSource, 'manual'>, ListingQuery> = {
+  hot: { tag: 'hot' },
+  daily: { deal: 'daily' },
   exclusive: { tag: 'exclusive' },
   new: { tag: 'new' },
   rent: { deal: 'rent' },

@@ -228,7 +228,15 @@ export function Header({ search = "" }: { search?: string }) {
                 <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto overscroll-contain px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
                   <HeaderSearch id="mobile-search" className="md:hidden" />
                   <nav aria-label="Mobile" className="flex flex-col">
-                    {[{ to: "/", label: t.nav.home }, ...navItems, { to: "/favorites", label: t.nav.favorites }].map((item) => (
+                    {[
+                      { to: "/", label: t.nav.home },
+                      ...navItems.slice(0, 2),
+                      // Phones only: the desktop header has no room for these (they are in the footer there)
+                      { to: "/listings?deal=daily", label: t.nav.daily },
+                      { to: "/listings?tag=hot", label: t.nav.top },
+                      ...navItems.slice(2),
+                      { to: "/favorites", label: t.nav.favorites },
+                    ].map((item) => (
                       <Link
                         key={item.to}
                         href={item.to}

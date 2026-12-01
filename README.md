@@ -11,7 +11,7 @@ pnpm install
 pnpm db:up                  # local Postgres on port 5433 (docker compose)
 cp .env.example .env.local  # then set PAYLOAD_SECRET (e.g. `openssl rand -hex 32`)
 pnpm migrate                # create the database tables
-pnpm seed                   # optional: sample districts, agents and 300 listings with photos
+pnpm seed                   # optional: sample districts, agents and 354 listings with photos
 pnpm dev                    # http://localhost:3000, admin at /admin
 ```
 
@@ -27,7 +27,7 @@ The first visit to `/admin` asks you to create the first admin user.
 | `pnpm migrate:create <name>` | Create a migration after changing collections |
 | `pnpm migrate` | Apply pending migrations |
 | `pnpm generate:types` | Regenerate `src/payload-types.ts` |
-| `pnpm seed` | Sample content: 12 districts, 3 agents, 300 published listings with photos (safe to re-run) |
+| `pnpm seed` | Sample content: 21 districts and towns, 3 agents, 354 published listings with photos, incl. daily rentals and the provinces (safe to re-run) |
 | `pnpm seed:staging` | The same, into the database and Blob store in `.env.staging` |
 | `pnpm seed:live` | The same, into production (`.env.live`) |
 | `ADMIN_EMAIL=… pnpm admin:create:live` | Before the first production deploy: apply migrations and create the first admin (prints a one-time password) |
